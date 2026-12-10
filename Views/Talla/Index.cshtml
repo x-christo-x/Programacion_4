@@ -1,0 +1,28 @@
+@model IEnumerable<TiendaVestidos.Models.Talla>
+
+<h2>Lista de Tallas</h2>
+
+<p>
+    <a asp-action="Create">Crear nueva talla</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdTalla">Editar</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdTalla">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

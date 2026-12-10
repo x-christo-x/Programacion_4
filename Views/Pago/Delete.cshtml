@@ -1,0 +1,61 @@
+@model TiendaVestidos.Models.Pago
+
+<h2>Eliminar pago</h2>
+
+<h3>¿Estás seguro de que quieres eliminar este pago?</h3>
+<div>
+    <h4>Pago</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdPago)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdPago)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Alquiler.IdAlquiler)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Alquiler.IdAlquiler)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Monto)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Monto)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FechaPago)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FechaPago)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.MetodoPago)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.MetodoPago)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Concepto)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Concepto)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Referencia)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Referencia)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdPago" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

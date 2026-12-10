@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dgSpecHash": "OdDLpN13/uQ=",
+  "success": true,
+  "projectFilePath": "C:\\Christopher\\Programacion4\\Actividades\\TiendaVestidos\\TiendaVestidos\\TiendaVestidos.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Personal\\.nuget\\packages\\birdmessenger\\4.0.0\\birdmessenger.4.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.bcl.timeprovider\\8.0.1\\microsoft.bcl.timeprovider.8.0.1.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.codeanalysis.bannedapianalyzers\\5.6.0\\microsoft.codeanalysis.bannedapianalyzers.5.6.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.entityframeworkcore\\11.0.0\\microsoft.entityframeworkcore.11.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\11.0.0\\microsoft.entityframeworkcore.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\11.0.0\\microsoft.entityframeworkcore.analyzers.11.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\11.0.0\\microsoft.entityframeworkcore.relational.11.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\11.0.0\\microsoft.entityframeworkcore.tools.11.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\microsoft.io.recyclablememorystream\\3.0.1\\microsoft.io.recyclablememorystream.3.0.1.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\mimemapping\\4.0.0\\mimemapping.4.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\npgsql\\11.0.0\\npgsql.11.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\11.0.0\\npgsql.entityframeworkcore.postgresql.11.0.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\supabase\\8.17.0\\supabase.8.17.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\supabase.core\\8.17.0\\supabase.core.8.17.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\supabase.functions\\8.17.0\\supabase.functions.8.17.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\supabase.gotrue\\8.17.0\\supabase.gotrue.8.17.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\supabase.postgrest\\8.17.0\\supabase.postgrest.8.17.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\supabase.realtime\\8.17.0\\supabase.realtime.8.17.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\supabase.storage\\8.17.0\\supabase.storage.8.17.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\system.reactive\\6.1.0\\system.reactive.6.1.0.nupkg.sha512",
+    "C:\\Users\\Personal\\.nuget\\packages\\websocket.client\\5.5.1\\websocket.client.5.5.1.nupkg.sha512"
+  ],
+  "logs": []
+}

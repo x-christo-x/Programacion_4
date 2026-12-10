@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TiendaVestidos</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Hoja de estilos principal estilo Boutique Editorial -->
+    <link rel="stylesheet" href="~/css/tiendaVestidos.css" asp-append-version="true" />
+    <!-- Mejoras estéticas adicionales -->
+    <link rel="stylesheet" href="~/css/estiloMejorado.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var gestionControllers = new[] { "Empleado", "DetalleAlquiler", "Categoria", "Talla", "Color" };
+        var isGestionActive = currentController != null && gestionControllers.Contains(currentController);
+    }
+    <header>
+        <nav class="navbar navbar-personalizada" aria-label="Navegación principal">
+            <div class="navbar-inner">
+                <a class="navbar-brand" asp-area="" asp-controller="Alquiler" asp-action="Index">TiendaVestidos</a>
+                <ul class="navbar-nav" id="navbarNav">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Alquiler" asp-action="Index"
+                           aria-current="@(currentController == "Alquiler" ? "page" : null)">Alquileres</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Vestido" asp-action="Index"
+                           aria-current="@(currentController == "Vestido" ? "page" : null)">Vestidos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Cliente" asp-action="Index"
+                           aria-current="@(currentController == "Cliente" ? "page" : null)">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Devolucion" asp-action="Index"
+                           aria-current="@(currentController == "Devolucion" ? "page" : null)">Devoluciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Pago" asp-action="Index"
+                           aria-current="@(currentController == "Pago" ? "page" : null)">Pagos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Mantenimiento" asp-action="Index"
+                           aria-current="@(currentController == "Mantenimiento" ? "page" : null)">Mantenimiento</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="Index"
+                           aria-current="@(currentController == "Reporte" ? "page" : null)">Reportes</a>
+                    </li>
+                    <li class="nav-item nav-dropdown">
+                        <button type="button"
+                                class="nav-link dropdown-trigger @(isGestionActive ? "is-active" : "")"
+                                aria-expanded="false"
+                                aria-controls="gestion-menu">
+                            Gestión <span aria-hidden="true">▾</span>
+                        </button>
+                        <ul id="gestion-menu" class="dropdown-list" hidden>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Empleado" asp-action="Index"
+                                   aria-current="@(currentController == "Empleado" ? "page" : null)">Empleados</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="DetalleAlquiler" asp-action="Index"
+                                   aria-current="@(currentController == "DetalleAlquiler" ? "page" : null)">Detalles de Alquiler</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Categoria" asp-action="Index"
+                                   aria-current="@(currentController == "Categoria" ? "page" : null)">Categorías</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Talla" asp-action="Index"
+                                   aria-current="@(currentController == "Talla" ? "page" : null)">Tallas</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-area="" asp-controller="Color" asp-action="Index"
+                                   aria-current="@(currentController == "Color" ? "page" : null)">Colores</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <div class="main-container">
+        <main role="main" class="page-surface">
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-error" role="alert">@TempData["Error"]</div>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success" role="status">@TempData["Success"]</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            &copy; 2026 - TiendaVestidos - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidad</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

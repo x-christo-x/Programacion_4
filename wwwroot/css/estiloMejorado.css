@@ -1,0 +1,275 @@
+/* ==========================================================
+   MEJORAS ESTÉTICAS ADICIONALES - TiendaVestidos
+   ========================================================== */
+
+/* --- Focus States Mejorados --- */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.15);
+  outline: none;
+}
+
+/* --- Animaciones Sutiles --- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse gentle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+.animate-pulse-gentle {
+  animation: pulse gentle 2s ease-in-out infinite;
+}
+
+/* --- Badges de Estado con Hover --- */
+.badge-status {
+  position: relative;
+  display: inline-inline-flex;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.badge-status::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.badge-status:hover::after {
+  opacity: 0.5;
+}
+
+/* --- Tarjetas con Hover Mejorado --- */
+.vestido-card {
+  border: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(24, 22, 21, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vestido-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(24, 22, 21, 0.12);
+}
+
+.vestido-card-img {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vestido-card:hover .vestido-card-img {
+  transform: scale(1.05);
+}
+
+.vestido-card-body {
+  padding: 20px 20px 16px;
+}
+
+/* --- Formularios con Animación --- */
+.form-group {
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+
+.form-group:has(.form-control:focus) {
+  padding-left: 4px;
+}
+
+/* --- Alertas con Iconos --- */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+/* --- Empty State Mejorado --- */
+.empty-state {
+  border: 2px dashed var(--brand-accent);
+  background: linear-gradient(135deg, var(--brand-soft), #f0e4d2);
+  border-radius: var(--radius-lg);
+  padding: 64px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.empty-state::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b08d57' d='M10 4l8 8-8 8H8v2h4v4h5v2h2v4h5v2H8v4h2v4h5v2H10v8h4v-4H8v-2h5v-4h2v-4h5v-2H10z'/%3E%3C/svg%3E") no-repeat center/40px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.empty-state-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 16px;
+}
+
+.empty-state-description {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.empty-state-btn {
+  background: var(--brand-color);
+  color: var(--white);
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.2s;
+}
+
+.empty-state-btn:hover {
+  background: var(--brand-hover);
+}
+
+/* --- KPI Cards con Border Animado --- */
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(24, 22, 21, 0.1);
+}
+
+/* --- Toolbar Actions Mejorado --- */
+.toolbar-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.toolbar-actions .btn:first-child {
+  margin-right: 8px;
+}
+
+/* --- Tabla Hover Row --- */
+.table-custom tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table-custom tbody tr:hover {
+  background-color: #fdf8fa;
+  cursor: pointer;
+}
+
+/* --- Dropdown Mejorado --- */
+.dropdown-list {
+  animation: fadeInUp 0.2s ease-out;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+/* --- Section Card con Sombra Suave --- */
+.section-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* --- Progress Bar para Uploads --- */
+.progress-upload {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-upload .bar {
+  height: 100%;
+  background: var(--brand-accent);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================
+   RESPONSIVE MEJORADO
+   ========================================================== */
+
+@media (max-width: 576px) {
+  .kpi-grid .kpi-card {
+    margin-bottom: 12px;
+  }
+  
+  .form-grid-2 .form-group {
+    margin-bottom: 16px;
+  }
+  
+  .toolbar-actions {
+    justify-content: center;
+  }
+  
+  .navbar-personalizada .nav-link {
+    font-size: 0.75rem;
+    padding: 6px 8px;
+  }
+  
+  .dropdown-list {
+    min-inline-size: 160px;
+  }
+}
+
+/* ==========================================================
+   PRINT OPTIMIZATION
+   ========================================================== */
+
+@media print {
+  .vestido-card {
+    box-shadow: none;
+    border: 1px solid #dee2e6;
+  }
+  
+  .page-surface {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+  
+  header, footer {
+    display: none !important;
+  }
+}

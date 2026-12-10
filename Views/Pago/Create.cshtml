@@ -1,0 +1,148 @@
+@model TiendaVestidos.Models.Pago
+@{
+    ViewData["Title"] = "Registrar Pago";
+    var volverAlquiler = ViewData["VolverAlquiler"] as bool? ?? false;
+}
+
+<div class="page-header">
+    <h2>Registrar Pago / Liquidación</h2>
+    @if (volverAlquiler && Model.IdAlquiler > 0)
+    {
+        <a asp-controller="Alquiler" asp-action="Details" asp-route-id="@Model.IdAlquiler" class="btn btn-secondary">Volver al Alquiler</a>
+    }
+    else
+    {
+        <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+    }
+</div>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <input type="hidden" name="volverAlquiler" value="@volverAlquiler.ToString().ToLower()" />
+
+    <div id="resumenFinanciero" class="summary-box" style="display:none;">
+        <h4 style="margin-bottom:10px;">Resumen Financiero del Alquiler (Límite Anti-Sobrepago)</h4>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span>Alquiler (Subtotales)</span>
+                <strong id="lblAlquiler">Bs 0.00</strong>
+            </div>
+            <div class="summary-item">
+                <span>Garantía</span>
+                <strong id="lblGarantia">Bs 0.00</strong>
+            </div>
+            <div class="summary-item">
+                <span>Multas</span>
+                <strong id="lblMultas">Bs 0.00</strong>
+            </div>
+            <div class="summary-item">
+                <span>Ya Pagado</span>
+                <strong id="lblPagado">Bs 0.00</strong>
+            </div>
+            <div class="summary-item">
+                <span>Saldo Pendiente (Límite)</span>
+                <strong id="lblSaldo" style="color:var(--accent-color);">Bs 0.00</strong>
+            </div>
+            <div class="summary-item">
+                <span>Garantía a Devolver</span>
+                <strong id="lblGarantiaDev" style="color:var(--success-color);">Bs 0.00</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label asp-for="IdAlquiler" class="control-label">Alquiler</label>
+            <select asp-for="IdAlquiler" id="selectAlquiler" class="form-control" asp-items="ViewBag.IdAlquiler"></select>
+            <span asp-validation-for="IdAlquiler" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Concepto" class="control-label">Concepto</label>
+            <select asp-for="Concepto" id="selectConcepto" class="form-control" asp-items="ViewBag.Concepto"></select>
+            <span asp-validation-for="Concepto" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Monto" class="control-label">Monto (Bs) <small id="limiteTexto" style="color:var(--brand-color);"></small></label>
+            <div style="display:flex; gap:8px;">
+                <input asp-for="Monto" id="inputMonto" type="number" step="0.01" min="0.01" class="form-control" />
+                <button type="button" id="btnUsarLimite" class="btn btn-secondary" style="white-space:nowrap;">Cargar límite</button>
+            </div>
+            <span asp-validation-for="Monto" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="MetodoPago" class="control-label">Método de Pago</label>
+            <select asp-for="MetodoPago" class="form-control" asp-items="ViewBag.MetodoPago"></select>
+            <span asp-validation-for="MetodoPago" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FechaPago" class="control-label">Fecha y Hora de Pago</label>
+            <input asp-for="FechaPago" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="FechaPago" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Referencia" class="control-label">Referencia / Comprobante</label>
+            <input asp-for="Referencia" class="form-control" placeholder="Nro. de transferencia, QR, recibo..." />
+            <span asp-validation-for="Referencia" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="toolbar-actions" style="margin-top:14px;">
+        <input type="submit" value="Registrar Pago" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            const selectAlquiler = document.getElementById("selectAlquiler");
+            const selectConcepto = document.getElementById("selectConcepto");
+            const inputMonto = document.getElementById("inputMonto");
+            const btnUsarLimite = document.getElementById("btnUsarLimite");
+            const limiteTexto = document.getElementById("limiteTexto");
+            const box = document.getElementById("resumenFinanciero");
+
+            let resumenActual = null;
+
+            const aplicarLimite = (autoRellenar = false) => {
+                if (!resumenActual) return;
+                const esDevolucion = selectConcepto.value === "DEVOLUCION_GARANTIA";
+                const maxPermitido = esDevolucion
+                    ? Number(resumenActual.garantiaDisponibleParaDevolver) || 0
+                    : Number(resumenActual.saldoPendiente) || 0;
+
+                inputMonto.max = maxPermitido.toFixed(2);
+                limiteTexto.textContent = `(Máx: Bs ${maxPermitido.toFixed(2)})`;
+
+                if (autoRellenar || !inputMonto.value || Number(inputMonto.value) <= 0 || Number(inputMonto.value) > maxPermitido) {
+                    inputMonto.value = maxPermitido > 0 ? maxPermitido.toFixed(2) : "";
+                }
+            };
+
+            const cargarResumen = async () => {
+                const id = selectAlquiler.value;
+                if (!id) return;
+                try {
+                    const resp = await fetch(`/Pago/ResumenAlquiler?idAlquiler=${id}`);
+                    if (!resp.ok) return;
+                    resumenActual = await resp.json();
+                    box.style.display = "block";
+                    document.getElementById("lblAlquiler").textContent = "Bs " + Number(resumenActual.totalAlquiler).toFixed(2);
+                    document.getElementById("lblGarantia").textContent = "Bs " + Number(resumenActual.totalGarantia).toFixed(2);
+                    document.getElementById("lblMultas").textContent = "Bs " + Number(resumenActual.totalMultas).toFixed(2);
+                    document.getElementById("lblPagado").textContent = "Bs " + Number(resumenActual.totalPagado).toFixed(2);
+                    document.getElementById("lblSaldo").textContent = "Bs " + Number(resumenActual.saldoPendiente).toFixed(2);
+                    document.getElementById("lblGarantiaDev").textContent = "Bs " + Number(resumenActual.garantiaDisponibleParaDevolver).toFixed(2);
+                    aplicarLimite(true);
+                } catch { /* ignore */ }
+            };
+
+            selectAlquiler.addEventListener("change", cargarResumen);
+            selectConcepto.addEventListener("change", () => aplicarLimite(true));
+            btnUsarLimite.addEventListener("click", () => aplicarLimite(true));
+
+            cargarResumen();
+        })();
+    </script>
+}

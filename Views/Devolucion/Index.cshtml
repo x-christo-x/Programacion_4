@@ -1,0 +1,41 @@
+@model IEnumerable<TiendaVestidos.Models.Devolucion>
+
+<h2>Lista de Devoluciones</h2>
+
+<p>
+    <a asp-action="Create">Registrar devolución</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>Vestido / Alquiler</th>
+            <th>Fecha Devolución</th>
+            <th>Estado Vestido</th>
+            <th>Multa Retraso</th>
+            <th>Multa Daño</th>
+            <th>Total Multa</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@(item.Detalle?.Vestido?.Nombre ?? item.Detalle?.Estado ?? "—")</td>
+            <td>@item.FechaDevolucion.ToShortDateString()</td>
+            <td>@item.EstadoVestido</td>
+            <td>@item.MultaRetraso.ToString("N2")</td>
+            <td>@item.MultaDanio.ToString("N2")</td>
+            <td>@item.TotalMulta.ToString("N2")</td>
+            <td>@item.Observaciones</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdDevolucion">Editar</a>
+                    <a class="btn-action btn-view" asp-action="Details" asp-route-id="@item.IdDevolucion">Ver</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdDevolucion">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

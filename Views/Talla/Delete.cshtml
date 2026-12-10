@@ -1,0 +1,31 @@
+@model TiendaVestidos.Models.Talla
+
+<h2>Eliminar talla</h2>
+
+<h3>¿Estás seguro de que quieres eliminar esta talla?</h3>
+<div>
+    <h4>Talla</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdTalla)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdTalla)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdTalla" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

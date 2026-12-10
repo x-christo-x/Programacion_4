@@ -1,0 +1,39 @@
+@model IEnumerable<TiendaVestidos.Models.Pago>
+
+<h2>Lista de Pagos</h2>
+
+<p>
+    <a asp-action="Create">Registrar nuevo pago</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>Alquiler</th>
+            <th>Monto</th>
+            <th>Fecha Pago</th>
+            <th>Método Pago</th>
+            <th>Concepto</th>
+            <th>Referencia</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@(item.Alquiler?.Cliente != null ? $"{item.Alquiler.Cliente.Nombres} {item.Alquiler.Cliente.Apellidos}" : item.Alquiler?.FechaRegistro.ToShortDateString() ?? "—")</td>
+            <td>@item.Monto.ToString("N2")</td>
+            <td>@item.FechaPago.ToShortDateString()</td>
+            <td>@item.MetodoPago</td>
+            <td>@item.Concepto</td>
+            <td>@item.Referencia</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdPago">Editar</a>
+                    <a class="btn-action btn-view" asp-action="Details" asp-route-id="@item.IdPago">Ver</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdPago">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

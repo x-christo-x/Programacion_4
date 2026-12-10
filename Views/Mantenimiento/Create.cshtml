@@ -1,0 +1,46 @@
+@model TiendaVestidos.Models.Mantenimiento
+
+<h2>Crear nuevo mantenimiento</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <div class="form-group">
+        <label asp-for="IdVestido" class="control-label"></label>
+        <select asp-for="IdVestido" class="form-control" asp-items="ViewBag.Vestidos as SelectList"></select>
+        <span asp-validation-for="IdVestido" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Tipo" class="control-label"></label>
+        <select asp-for="Tipo" class="form-control" asp-items="ViewBag.Tipos"></select>
+        <span asp-validation-for="Tipo" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FechaInicio" class="control-label">Fecha de Inicio</label>
+        <input asp-for="FechaInicio" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+        <span asp-validation-for="FechaInicio" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FechaFin" class="control-label">Fecha de Fin</label>
+        <input asp-for="FechaFin" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+        <span asp-validation-for="FechaFin" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Costo" class="control-label"></label>
+        <input asp-for="Costo" class="form-control" />
+        <span asp-validation-for="Costo" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Descripcion" class="control-label"></label>
+        <textarea asp-for="Descripcion" class="form-control"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Estado" class="control-label"></label>
+        <select asp-for="Estado" class="form-control" asp-items="ViewBag.Estados"></select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+    <div>
+        <input type="submit" value="Guardar" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

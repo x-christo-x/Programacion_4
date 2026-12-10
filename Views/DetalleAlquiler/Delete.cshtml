@@ -1,0 +1,73 @@
+@model TiendaVestidos.Models.DetalleAlquiler
+
+<h2>Eliminar detalle de alquiler</h2>
+
+<h3>¿Estás seguro de que quieres eliminar este detalle de alquiler?</h3>
+<div>
+    <h4>Detalle Alquiler</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdDetalle)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdDetalle)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Alquiler.IdAlquiler)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Alquiler.IdAlquiler)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Vestido.Codigo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Vestido.Codigo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FechaInicio)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FechaInicio)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FechaFin)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FechaFin)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.PrecioAlquiler)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.PrecioAlquiler)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Descuento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Descuento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Garantia)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Garantia)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdDetalle" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

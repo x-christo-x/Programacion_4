@@ -1,0 +1,114 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* ESTILOS FORZADOS - Aseguran que los estilos se apliquen aunque el CSS principal tenga problemas */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  background-color: #f8f9fa !important;
+  margin: 0 !important;
+}
+
+.navbar-personalizada {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+.navbar-personalizada .navbar-brand {
+  color: #2d3748 !important;
+  font-weight: 600 !important;
+}
+
+.navbar-personalizada .nav-link {
+  color: #4a5568 !important;
+  font-size: 0.875rem !important;
+}
+
+.navbar-personalizada .nav-link:hover {
+  color: #2d3748 !important;
+  background: rgba(45, 55, 72, 0.05) !important;
+}
+
+/* Forzar tabla con estilos */
+.table-custom {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin-bottom: 0 !important;
+}
+
+.table-custom th,
+.table-custom td {
+  padding: 12px 8px !important;
+  text-align: left !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.table-custom th {
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  color: #2d3748 !important;
+  text-transform: uppercase !important;
+}
+
+.table-custom tr:hover {
+  background-color: #faffff !important;
+}
+
+.table-custom td {
+  font-size: 0.875rem !important;
+}
+
+/* Estado vacío forzado */
+.empty-state {
+  text-align: center !important;
+  padding: 60px 20px !important;
+  background: #f8f9fa !important;
+  margin: 20px 0 !important;
+}
+
+.empty-state-title {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #2d3748 !important;
+  margin-bottom: 8px !important;
+}
+
+.empty-state-description {
+  font-size: 0.875rem !important;
+  color: #4a5568 !important;
+  margin-bottom: 24px !important;
+}
+
+/* Botones forzados */
+.btn-primary {
+  background-color: #2d3748 !important;
+  border-color: #2d3748 !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover {
+  background-color: #1a202c !important;
+  border-color: #1a202c !important;
+}
+
+/* Contenedor principal */
+.main-container {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 20px !important;
+}
+
+/* Cards */
+.card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  margin-bottom: 24px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}

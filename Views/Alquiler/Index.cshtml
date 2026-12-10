@@ -1,0 +1,97 @@
+@model IEnumerable<TiendaVestidos.Models.ViewModels.AlquilerListaItemViewModel>
+@{
+    ViewData["Title"] = "Alquileres";
+}
+
+<div class="page-header">
+    <h2>Gestión de Alquileres</h2>
+    <div class="toolbar-actions">
+        <a asp-action="Create" class="btn btn-primary">+ Nuevo Alquiler</a>
+        <a asp-controller="Reporte" asp-action="Index" class="btn btn-secondary">Ver Reportes</a>
+    </div>
+</div>
+
+<form method="get" asp-action="Index" class="filter-bar">
+    <div class="filter-group">
+        <label for="buscar">Buscar cliente, CI o #</label>
+        <input type="text" id="buscar" name="buscar" value="@ViewData["Buscar"]" placeholder="Ej. María, 1234567, o #5..." />
+    </div>
+    <div class="filter-group">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado" asp-items="ViewBag.FiltroEstado">
+            <option value="">Todos</option>
+        </select>
+    </div>
+    <div class="toolbar-actions">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
+    </div>
+</form>
+
+@if (ViewData["EmptyState"] != null)
+{
+    <div class="empty-state">
+        <h3 class="empty-state-title">@ViewData["EmptyState"]</h3>
+        <a asp-action="Create" class="empty-state-btn">Crear primer alquiler</a>
+    </div>
+}
+else if (!Model.Any())
+{
+    <div class="empty-state">
+        <h3 class="empty-state-title">No hay alquileres que coincidan con tu búsqueda.</h3>
+        <a asp-action="Index" class="empty-state-btn">Ver todos</a>
+    </div>
+}
+else
+{
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Empleado</th>
+                <th>Fecha</th>
+                <th>Vestidos</th>
+                <th>Total (c/Garantía y Multas)</th>
+                <th>Pagado</th>
+                <th>Saldo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+@foreach (var item in Model) {
+            var alq = item.Alquiler;
+            var badgeClass = alq.Estado switch
+            {
+                "RESERVADO" => "badge-reservado",
+                "ENTREGADO" => "badge-entregado",
+                "FINALIZADO" => "badge-finalizado",
+                _ => "badge-cancelado"
+            };
+            <tr>
+                <td><strong>#@alq.IdAlquiler</strong></td>
+                <td>@(alq.Cliente != null ? $"{alq.Cliente.Nombres} {alq.Cliente.Apellidos}" : "—")</td>
+                <td>@(alq.Empleado != null ? $"{alq.Empleado.Nombres} {alq.Empleado.Apellidos}" : "—")</td>
+                <td>@alq.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                <td>@item.CantidadVestidos</td>
+                <td>Bs @item.Finanzas.TotalACobrar.ToString("N2")</td>
+                <td>Bs @item.Finanzas.TotalPagado.ToString("N2")</td>
+                <td>
+                    <strong style="color:@(item.Finanzas.SaldoPendiente > 0 ? "var(--accent-color)" : "var(--success-color)");">
+                        Bs @item.Finanzas.SaldoPendiente.ToString("N2")
+                    </strong>
+                </td>
+                <td><span class="badge-status @badgeClass">@alq.Estado</span></td>
+                <td>
+                    <div class="table-actions">
+                        <a class="btn-action btn-view" asp-action="Details" asp-route-id="@alq.IdAlquiler">Gestionar</a>
+                        <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@alq.IdAlquiler">Editar</a>
+                        <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@alq.IdAlquiler">Eliminar</a>
+                    </div>
+                </td>
+            </tr>
+}
+        </tbody>
+    </table>
+}

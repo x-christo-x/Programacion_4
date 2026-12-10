@@ -1,0 +1,51 @@
+@model TiendaVestidos.Models.Cliente
+
+<h2>Crear nuevo cliente</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <div class="form-group">
+        <label asp-for="Ci" class="control-label"></label>
+        <input asp-for="Ci" class="form-control" />
+        <span asp-validation-for="Ci" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Nombres" class="control-label"></label>
+        <input asp-for="Nombres" class="form-control" />
+        <span asp-validation-for="Nombres" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Apellidos" class="control-label"></label>
+        <input asp-for="Apellidos" class="form-control" />
+        <span asp-validation-for="Apellidos" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Telefono" class="control-label"></label>
+        <input asp-for="Telefono" class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Correo" class="control-label"></label>
+        <input asp-for="Correo" class="form-control" />
+        <span asp-validation-for="Correo" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Direccion" class="control-label"></label>
+        <input asp-for="Direccion" class="form-control" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FechaRegistro" class="control-label">Fecha de Registro</label>
+        <input asp-for="FechaRegistro" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+        <span asp-validation-for="FechaRegistro" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Activo" class="control-label"></label>
+        <input asp-for="Activo" class="form-check-input" />
+        <span asp-validation-for="Activo" class="text-danger"></span>
+    </div>
+    <div>
+        <input type="submit" value="Guardar" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

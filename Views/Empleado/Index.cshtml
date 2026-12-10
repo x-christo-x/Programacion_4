@@ -1,0 +1,40 @@
+@model IEnumerable<TiendaVestidos.Models.Empleado>
+
+<h2>Lista de Empleados</h2>
+
+<p>
+    <a asp-action="Create">Crear nuevo empleado</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>CI</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Cargo</th>
+            <th>Teléfono</th>
+            <th>Salario</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Ci</td>
+            <td>@item.Nombres</td>
+            <td>@item.Apellidos</td>
+            <td>@item.Cargo</td>
+            <td>@item.Telefono</td>
+            <td>@item.Salario.ToString("N2")</td>
+            <td>@(item.Activo ? "Sí" : "No")</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdEmpleado">Editar</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdEmpleado">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

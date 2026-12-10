@@ -1,0 +1,137 @@
+@model TiendaVestidos.Models.Vestido
+@{
+    ViewData["Title"] = "Detalle del Vestido";
+    var fotoUrl = ViewData["FotoUrl"] as string;
+    var historialAlquileres = ViewData["HistorialAlquileres"] as List<TiendaVestidos.Models.DetalleAlquiler> ?? new();
+    var historialMantenimientos = ViewData["HistorialMantenimientos"] as List<TiendaVestidos.Models.Mantenimiento> ?? new();
+}
+
+<div class="page-header">
+    <h2>@Model.Nombre <small style="color:var(--secondary-color);">(@Model.Codigo)</small></h2>
+    <div class="toolbar-actions">
+        <a asp-action="Edit" asp-route-id="@Model.IdVestido" class="btn btn-primary">Editar</a>
+        <a asp-controller="Mantenimiento" asp-action="Create" asp-route-idVestido="@Model.IdVestido" class="btn btn-secondary">Enviar a Mantenimiento</a>
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+
+<div class="form-grid-2" style="margin-bottom:20px;">
+    <div class="section-card" style="text-align:center;">
+        @if (!string.IsNullOrEmpty(fotoUrl))
+        {
+            <img src="@fotoUrl" alt="Foto de @Model.Nombre" style="max-width:100%; max-height:360px; border-radius:var(--radius-md); object-fit:cover;" />
+        }
+        else
+        {
+            <div class="vestido-card-placeholder" style="height:280px; border-radius:var(--radius-md);">
+                <span>Sin fotografía cargada</span>
+                <small>Puedes subir o arrastrar una imagen en Editar</small>
+            </div>
+        }
+    </div>
+
+    <div class="section-card">
+        <h4>Información del Vestido</h4>
+        <dl class="row">
+            <dt class="col-sm-4">Código</dt>
+            <dd class="col-sm-8"><strong>@Model.Codigo</strong></dd>
+
+            <dt class="col-sm-4">Estado</dt>
+            <dd class="col-sm-8">@Model.Estado</dd>
+
+            <dt class="col-sm-4">Categoría</dt>
+            <dd class="col-sm-8">@(Model.Categoria?.Nombre ?? "—")</dd>
+
+            <dt class="col-sm-4">Talla</dt>
+            <dd class="col-sm-8">@(Model.Talla?.Nombre ?? "—")</dd>
+
+            <dt class="col-sm-4">Color</dt>
+            <dd class="col-sm-8">@(Model.Color?.Nombre ?? "—")</dd>
+
+            <dt class="col-sm-4">Precio Compra</dt>
+            <dd class="col-sm-8">Bs @Model.PrecioCompra.ToString("N2")</dd>
+
+            <dt class="col-sm-4">Alquiler / Día</dt>
+            <dd class="col-sm-8"><strong>Bs @Model.PrecioAlquiler.ToString("N2")</strong></dd>
+
+            <dt class="col-sm-4">Garantía</dt>
+            <dd class="col-sm-8">Bs @Model.Garantia.ToString("N2")</dd>
+
+            <dt class="col-sm-4">Adquisición</dt>
+            <dd class="col-sm-8">@Model.FechaAdquisicion.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-4">Descripción</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Descripcion) ? "Sin descripción" : Model.Descripcion)</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="section-card">
+    <h4>Últimos Alquileres</h4>
+    @if (!historialAlquileres.Any())
+    {
+        <p style="color:var(--secondary-color); margin:0;">Este vestido aún no tiene alquileres registrados.</p>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Alquiler</th>
+                    <th>Cliente</th>
+                    <th>Desde</th>
+                    <th>Hasta</th>
+                    <th>Subtotal</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var det in historialAlquileres)
+                {
+                    <tr>
+                        <td><a asp-controller="Alquiler" asp-action="Details" asp-route-id="@det.IdAlquiler">#@det.IdAlquiler</a></td>
+                        <td>@(det.Alquiler?.Cliente != null ? $"{det.Alquiler.Cliente.Nombres} {det.Alquiler.Cliente.Apellidos}" : "—")</td>
+                        <td>@det.FechaInicio.ToString("dd/MM/yyyy")</td>
+                        <td>@det.FechaFin.ToString("dd/MM/yyyy")</td>
+                        <td>Bs @det.Subtotal.ToString("N2")</td>
+                        <td>@det.Estado</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div class="section-card">
+    <h4>Historial de Mantenimiento</h4>
+    @if (!historialMantenimientos.Any())
+    {
+        <p style="color:var(--secondary-color); margin:0;">No hay mantenimientos registrados para este vestido.</p>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Costo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in historialMantenimientos)
+                {
+                    <tr>
+                        <td>@m.Tipo</td>
+                        <td>@m.FechaInicio.ToString("dd/MM/yyyy")</td>
+                        <td>@(m.FechaFin?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>Bs @m.Costo.ToString("N2")</td>
+                        <td>@m.Estado</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

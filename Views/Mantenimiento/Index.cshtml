@@ -1,0 +1,39 @@
+@model IEnumerable<TiendaVestidos.Models.Mantenimiento>
+
+<h2>Lista de Mantenimientos</h2>
+
+<p>
+    <a asp-action="Create">Registrar mantenimiento</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>Vestido</th>
+            <th>Tipo</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Fin</th>
+            <th>Costo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@(item.Vestido?.Nombre ?? item.Vestido?.Codigo ?? "—")</td>
+            <td>@item.Tipo</td>
+            <td>@item.FechaInicio.ToShortDateString()</td>
+            <td>@(item.FechaFin.HasValue ? item.FechaFin.Value.ToShortDateString() : "Pendiente")</td>
+            <td>@item.Costo.ToString("N2")</td>
+            <td>@item.Estado</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdMantenimiento">Editar</a>
+                    <a class="btn-action btn-view" asp-action="Details" asp-route-id="@item.IdMantenimiento">Ver</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdMantenimiento">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

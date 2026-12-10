@@ -1,0 +1,176 @@
+@model TiendaVestidos.Models.DetalleAlquiler
+@{
+    ViewData["Title"] = "Agregar Vestido al Alquiler";
+    var volverAlquiler = ViewData["VolverAlquiler"] as bool? ?? false;
+}
+
+<div class="page-header">
+    <h2>Agregar Vestido al Alquiler</h2>
+    @if (volverAlquiler && Model.IdAlquiler > 0)
+    {
+        <a asp-controller="Alquiler" asp-action="Details" asp-route-id="@Model.IdAlquiler" class="btn btn-secondary">Volver al Alquiler</a>
+    }
+    else
+    {
+        <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+    }
+</div>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <input type="hidden" name="volverAlquiler" value="@volverAlquiler.ToString().ToLower()" />
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label asp-for="IdAlquiler" class="control-label">Alquiler</label>
+            <select asp-for="IdAlquiler" class="form-control" asp-items="ViewBag.Alquileres as SelectList"></select>
+            <span asp-validation-for="IdAlquiler" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="IdVestido" class="control-label">Vestido</label>
+            <select asp-for="IdVestido" id="selectVestido" class="form-control" asp-items="ViewBag.Vestidos as SelectList"></select>
+            <span asp-validation-for="IdVestido" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div id="vestidoInfoCard" class="summary-box" style="display:none;">
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <img id="vestidoFoto" src="" alt="Vestido" style="width:72px; height:72px; object-fit:cover; border-radius:var(--radius-sm); display:none;" />
+            <div class="summary-grid" style="flex:1;">
+                <div class="summary-item">
+                    <span>Vestido seleccionado</span>
+                    <strong id="vestidoNombreLbl">—</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Tarifa por día</span>
+                    <strong id="vestidoTarifaLbl">Bs 0.00</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Días calculados</span>
+                    <strong id="diasCalculadosLbl">1 día</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Subtotal (Alquiler - Descuento)</span>
+                    <strong id="subtotalLbl">Bs 0.00</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label asp-for="FechaInicio" class="control-label">Fecha de Inicio</label>
+            <input asp-for="FechaInicio" id="fechaInicio" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="FechaInicio" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FechaFin" class="control-label">Fecha de Fin</label>
+            <input asp-for="FechaFin" id="fechaFin" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="FechaFin" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PrecioAlquiler" class="control-label">Precio Total por Tiempo (Bs)</label>
+            <input asp-for="PrecioAlquiler" id="precioAlquiler" type="number" step="0.01" min="0.01" class="form-control" />
+            <span asp-validation-for="PrecioAlquiler" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Descuento" class="control-label">Descuento (Bs)</label>
+            <input asp-for="Descuento" id="descuento" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="Descuento" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Garantia" class="control-label">Garantía (Bs)</label>
+            <input asp-for="Garantia" id="garantia" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="Garantia" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Estado" class="control-label">Estado</label>
+            <select asp-for="Estado" class="form-control" asp-items="ViewBag.Estados"></select>
+            <span asp-validation-for="Estado" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="toolbar-actions" style="margin-top:14px;">
+        <input type="submit" value="Guardar Detalle" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            const selectVestido = document.getElementById("selectVestido");
+            const fechaInicio = document.getElementById("fechaInicio");
+            const fechaFin = document.getElementById("fechaFin");
+            const precioInput = document.getElementById("precioAlquiler");
+            const descuentoInput = document.getElementById("descuento");
+            const garantiaInput = document.getElementById("garantia");
+
+            const card = document.getElementById("vestidoInfoCard");
+            const foto = document.getElementById("vestidoFoto");
+            const nombreLbl = document.getElementById("vestidoNombreLbl");
+            const tarifaLbl = document.getElementById("vestidoTarifaLbl");
+            const diasLbl = document.getElementById("diasCalculadosLbl");
+            const subtotalLbl = document.getElementById("subtotalLbl");
+
+            let tarifaDiaria = 0;
+
+            const calcularDias = () => {
+                if (!fechaInicio.value || !fechaFin.value) return 1;
+                const d1 = new Date(fechaInicio.value + "T00:00:00");
+                const d2 = new Date(fechaFin.value + "T00:00:00");
+                const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+                return Math.max(1, diff);
+            };
+
+            const actualizarSubtotal = () => {
+                const p = parseFloat(precioInput.value) || 0;
+                const d = parseFloat(descuentoInput.value) || 0;
+                const sub = Math.max(0, p - d);
+                subtotalLbl.textContent = "Bs " + sub.toFixed(2);
+                descuentoInput.max = p.toFixed(2);
+            };
+
+            const recalcularPorTiempo = () => {
+                const dias = calcularDias();
+                diasLbl.textContent = dias + (dias === 1 ? " día" : " días");
+                if (tarifaDiaria > 0) {
+                    precioInput.value = (tarifaDiaria * dias).toFixed(2);
+                }
+                actualizarSubtotal();
+            };
+
+            const cargarVestido = async () => {
+                const id = selectVestido.value;
+                if (!id) return;
+                try {
+                    const resp = await fetch(`/Vestido/ObtenerDatos/${id}`);
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    tarifaDiaria = Number(data.precioAlquiler) || 0;
+                    card.style.display = "block";
+                    nombreLbl.textContent = `${data.codigo} - ${data.nombre}`;
+                    tarifaLbl.textContent = "Bs " + tarifaDiaria.toFixed(2);
+                    garantiaInput.value = (Number(data.garantia) || 0).toFixed(2);
+
+                    if (data.fotoUrl) {
+                        foto.src = data.fotoUrl;
+                        foto.style.display = "block";
+                    } else {
+                        foto.style.display = "none";
+                    }
+                    recalcularPorTiempo();
+                } catch { /* ignore */ }
+            };
+
+            selectVestido.addEventListener("change", cargarVestido);
+            fechaInicio.addEventListener("change", recalcularPorTiempo);
+            fechaFin.addEventListener("change", recalcularPorTiempo);
+            precioInput.addEventListener("input", actualizarSubtotal);
+            descuentoInput.addEventListener("input", actualizarSubtotal);
+
+            cargarVestido();
+        })();
+    </script>
+}

@@ -1,0 +1,28 @@
+@model IEnumerable<TiendaVestidos.Models.Color>
+
+<h2>Lista de Colores</h2>
+
+<p>
+    <a asp-action="Create">Crear nuevo color</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdColor">Editar</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdColor">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

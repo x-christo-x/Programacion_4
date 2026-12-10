@@ -1,0 +1,42 @@
+@model TiendaVestidos.Models.Devolucion
+
+<h2>Editar devolución</h2>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <input type="hidden" asp-for="IdDevolucion" />
+    <div class="form-group">
+        <label asp-for="IdDetalle" class="control-label">Detalle de Alquiler</label>
+        <select asp-for="IdDetalle" class="form-control" asp-items="ViewBag.IdDetalle"></select>
+        <span asp-validation-for="IdDetalle" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FechaDevolucion" class="control-label">Fecha de Devolución</label>
+        <input asp-for="FechaDevolucion" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+        <span asp-validation-for="FechaDevolucion" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="EstadoVestido" class="control-label">Estado del Vestido</label>
+        <select asp-for="EstadoVestido" class="form-control" asp-items="ViewBag.EstadoVestido"></select>
+        <span asp-validation-for="EstadoVestido" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="MultaRetraso" class="control-label">Multa por Retraso</label>
+        <input asp-for="MultaRetraso" type="number" step="0.01" min="0" class="form-control" />
+        <span asp-validation-for="MultaRetraso" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="MultaDanio" class="control-label">Multa por Daño</label>
+        <input asp-for="MultaDanio" type="number" step="0.01" min="0" class="form-control" />
+        <span asp-validation-for="MultaDanio" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Observaciones" class="control-label"></label>
+        <textarea asp-for="Observaciones" class="form-control"></textarea>
+        <span asp-validation-for="Observaciones" class="text-danger"></span>
+    </div>
+    <div>
+        <input type="submit" value="Guardar" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

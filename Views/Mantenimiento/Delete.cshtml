@@ -1,0 +1,55 @@
+@model TiendaVestidos.Models.Mantenimiento
+
+<h2>Eliminar mantenimiento</h2>
+
+<h3>¿Estás seguro de que quieres eliminar este mantenimiento?</h3>
+<div>
+    <h4>Mantenimiento</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdMantenimiento)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdMantenimiento)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Vestido.Codigo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Vestido.Codigo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Tipo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Tipo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FechaInicio)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FechaInicio)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Costo)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Costo)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdMantenimiento" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

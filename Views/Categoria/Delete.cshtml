@@ -1,0 +1,37 @@
+@model TiendaVestidos.Models.Categoria
+
+<h2>Eliminar categoría</h2>
+
+<h3>¿Estás seguro de que quieres eliminar esta categoría?</h3>
+<div>
+    <h4>Categoría</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdCategoria)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdCategoria)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdCategoria" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

@@ -1,0 +1,147 @@
+@model TiendaVestidos.Models.Vestido
+@{
+    ViewData["Title"] = "Nuevo Vestido";
+}
+
+<div class="page-header">
+    <h2>Registrar Nuevo Vestido</h2>
+    <a asp-action="Index" class="btn btn-secondary">Volver al catálogo</a>
+</div>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+
+    <div class="section-card">
+        <h4>Fotografía del Vestido (opcional)</h4>
+        <div class="dropzone-foto" id="dropzoneFoto">
+            <input type="file" id="fotoInput" name="foto" accept="image/*" />
+            <p style="margin:0; font-weight:600;">Arrastra y suelta una foto aquí, o haz clic para seleccionar desde tu PC</p>
+            <small style="color:var(--secondary-color);">Formatos permitidos: JPG, PNG, WEBP, GIF (máx. 5 MB)</small>
+            <img id="fotoPreview" class="dropzone-preview" style="display:none;" alt="Vista previa" />
+            <div style="margin-top:8px;">
+                <button type="button" id="btnQuitarPreview" class="btn btn-secondary" style="display:none;">Quitar imagen</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label asp-for="Codigo" class="control-label">Código</label>
+            <input asp-for="Codigo" class="form-control" placeholder="Ej. VEST-001" />
+            <span asp-validation-for="Codigo" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Nombre" class="control-label">Nombre</label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="IdCategoria" class="control-label">Categoría</label>
+            <select asp-for="IdCategoria" class="form-control" asp-items="ViewBag.Categorias as SelectList"></select>
+            <span asp-validation-for="IdCategoria" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="IdTalla" class="control-label">Talla</label>
+            <select asp-for="IdTalla" class="form-control" asp-items="ViewBag.Tallas as SelectList"></select>
+            <span asp-validation-for="IdTalla" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="IdColor" class="control-label">Color</label>
+            <select asp-for="IdColor" class="form-control" asp-items="ViewBag.Colores as SelectList"></select>
+            <span asp-validation-for="IdColor" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Estado" class="control-label">Estado</label>
+            <select asp-for="Estado" class="form-control" asp-items="ViewBag.Estados"></select>
+            <span asp-validation-for="Estado" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PrecioCompra" class="control-label">Precio de Compra (Bs)</label>
+            <input asp-for="PrecioCompra" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="PrecioCompra" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PrecioAlquiler" class="control-label">Precio de Alquiler por Día (Bs)</label>
+            <input asp-for="PrecioAlquiler" type="number" step="0.01" min="0.01" class="form-control" />
+            <span asp-validation-for="PrecioAlquiler" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Garantia" class="control-label">Garantía Sugerida (Bs)</label>
+            <input asp-for="Garantia" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="Garantia" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FechaAdquisicion" class="control-label">Fecha de Adquisición</label>
+            <input asp-for="FechaAdquisicion" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="FechaAdquisicion" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Descripcion" class="control-label">Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+
+    <div class="toolbar-actions" style="margin-top:14px;">
+        <input type="submit" value="Guardar Vestido" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            const dropzone = document.getElementById("dropzoneFoto");
+            const input = document.getElementById("fotoInput");
+            const preview = document.getElementById("fotoPreview");
+            const btnQuitar = document.getElementById("btnQuitarPreview");
+
+            const mostrarArchivo = (file) => {
+                if (!file || !file.type.startsWith("image/")) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                    btnQuitar.style.display = "inline-block";
+                };
+                reader.readAsDataURL(file);
+            };
+
+            dropzone.addEventListener("click", (e) => {
+                if (e.target !== btnQuitar) input.click();
+            });
+
+            input.addEventListener("change", () => {
+                if (input.files && input.files[0]) mostrarArchivo(input.files[0]);
+            });
+
+            dropzone.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                dropzone.classList.add("is-dragover");
+            });
+
+            dropzone.addEventListener("dragleave", () => {
+                dropzone.classList.remove("is-dragover");
+            });
+
+            dropzone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                dropzone.classList.remove("is-dragover");
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    input.files = e.dataTransfer.files;
+                    mostrarArchivo(e.dataTransfer.files[0]);
+                }
+            });
+
+            btnQuitar.addEventListener("click", (e) => {
+                e.stopPropagation();
+                input.value = "";
+                preview.src = "";
+                preview.style.display = "none";
+                btnQuitar.style.display = "none";
+            });
+        })();
+    </script>
+}

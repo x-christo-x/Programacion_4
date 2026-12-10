@@ -1,0 +1,240 @@
+@model TiendaVestidos.Models.ViewModels.AlquilerDetalleCompletoViewModel
+@{
+    ViewData["Title"] = $"Alquiler #{Model.Alquiler.IdAlquiler}";
+    var alq = Model.Alquiler;
+    var fin = Model.Finanzas;
+    var badgeClass = alq.Estado switch
+    {
+        "RESERVADO" => "badge-reservado",
+        "ENTREGADO" => "badge-entregado",
+        "FINALIZADO" => "badge-finalizado",
+        _ => "badge-cancelado"
+    };
+    var devueltosIds = Model.Devoluciones.Select(d => d.IdDetalle).ToHashSet();
+}
+
+<div class="page-header">
+    <div>
+        <h2 style="margin-bottom:4px;">Alquiler #@alq.IdAlquiler <span class="badge-status @badgeClass">@alq.Estado</span></h2>
+        <small style="color:var(--secondary-color);">Registrado el @alq.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</small>
+    </div>
+    <div class="toolbar-actions no-print">
+        @if (alq.Estado == "RESERVADO")
+        {
+            <form asp-action="CambiarEstado" method="post" style="display:inline;">
+                <input type="hidden" name="id" value="@alq.IdAlquiler" />
+                <input type="hidden" name="nuevoEstado" value="ENTREGADO" />
+                <button type="submit" class="btn btn-primary">Marcar Entregado</button>
+            </form>
+        }
+        @if (alq.Estado != "FINALIZADO" && alq.Estado != "CANCELADO")
+        {
+            <form asp-action="CambiarEstado" method="post" style="display:inline;" onsubmit="return confirm('¿Seguro que deseas cancelar este alquiler y sus vestidos pendientes?');">
+                <input type="hidden" name="id" value="@alq.IdAlquiler" />
+                <input type="hidden" name="nuevoEstado" value="CANCELADO" />
+                <button type="submit" class="btn btn-secondary">Cancelar Alquiler</button>
+            </form>
+        }
+        <a asp-action="Edit" asp-route-id="@alq.IdAlquiler" class="btn btn-secondary">Editar Cabecera</a>
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Subtotal Vestidos</div>
+        <div class="kpi-value">Bs @fin.TotalAlquiler.ToString("N2")</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Garantía Requerida</div>
+        <div class="kpi-value">Bs @fin.TotalGarantia.ToString("N2")</div>
+    </div>
+    <div class="kpi-card kpi-warning">
+        <div class="kpi-label">Multas</div>
+        <div class="kpi-value">Bs @fin.TotalMultas.ToString("N2")</div>
+    </div>
+    <div class="kpi-card kpi-success">
+        <div class="kpi-label">Total Pagado</div>
+        <div class="kpi-value">Bs @fin.TotalPagado.ToString("N2")</div>
+    </div>
+    <div class="kpi-card @(fin.SaldoPendiente > 0 ? "kpi-danger" : "kpi-success")">
+        <div class="kpi-label">Saldo Pendiente</div>
+        <div class="kpi-value">Bs @fin.SaldoPendiente.ToString("N2")</div>
+    </div>
+</div>
+
+<div class="section-card">
+    <div class="summary-grid">
+        <div class="summary-item">
+            <span>Cliente</span>
+            <strong>@(alq.Cliente != null ? $"{alq.Cliente.Nombres} {alq.Cliente.Apellidos} (CI: {alq.Cliente.Ci})" : "—")</strong>
+        </div>
+        <div class="summary-item">
+            <span>Atendido por</span>
+            <strong>@(alq.Empleado != null ? $"{alq.Empleado.Nombres} {alq.Empleado.Apellidos}" : "—")</strong>
+        </div>
+        <div class="summary-item">
+            <span>Garantía disponible a devolver</span>
+            <strong>Bs @fin.GarantiaDisponibleParaDevolver.ToString("N2")</strong>
+        </div>
+        <div class="summary-item">
+            <span>Observaciones</span>
+            <strong>@(string.IsNullOrWhiteSpace(alq.Observaciones) ? "Ninguna" : alq.Observaciones)</strong>
+        </div>
+    </div>
+</div>
+
+<div class="section-card">
+    <div class="page-header" style="margin-bottom:12px;">
+        <h3 style="margin:0;">Vestidos en este Alquiler</h3>
+        <a asp-controller="DetalleAlquiler" asp-action="Create" asp-route-idAlquiler="@alq.IdAlquiler" class="btn btn-primary no-print">+ Agregar Vestido</a>
+    </div>
+
+    @if (!Model.Detalles.Any())
+    {
+        <p style="color:var(--secondary-color); margin:0;">Aún no se han agregado vestidos a este alquiler.</p>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Vestido</th>
+                    <th>Desde / Hasta</th>
+                    <th>Días</th>
+                    <th>Precio</th>
+                    <th>Descuento</th>
+                    <th>Subtotal</th>
+                    <th>Garantía</th>
+                    <th>Estado</th>
+                    <th class="no-print">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var det in Model.Detalles)
+                {
+                    var fotoUrl = Model.FotosPorVestido.TryGetValue(det.IdVestido, out var url) ? url : null;
+                    var dias = Math.Max(1, det.FechaFin.DayNumber - det.FechaInicio.DayNumber + 1);
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(fotoUrl))
+                            {
+                                <img src="@fotoUrl" alt="Vestido" class="thumb-sm" />
+                            }
+                            else
+                            {
+                                <span style="color:var(--secondary-color); font-size:0.75rem;">Sin foto</span>
+                            }
+                        </td>
+                        <td>
+                            @if (det.Vestido != null)
+                            {
+                                <a asp-controller="Vestido" asp-action="Details" asp-route-id="@det.IdVestido">
+                                    <strong>@det.Vestido.Codigo</strong> - @det.Vestido.Nombre
+                                </a>
+                            }
+                        </td>
+                        <td>@det.FechaInicio.ToString("dd/MM/yy") → @det.FechaFin.ToString("dd/MM/yy")</td>
+                        <td>@dias día(s)</td>
+                        <td>Bs @det.PrecioAlquiler.ToString("N2")</td>
+                        <td>Bs @det.Descuento.ToString("N2")</td>
+                        <td><strong>Bs @det.Subtotal.ToString("N2")</strong></td>
+                        <td>Bs @det.Garantia.ToString("N2")</td>
+                        <td>@det.Estado</td>
+                        <td class="no-print">
+                            <div class="table-actions">
+                                @if (!devueltosIds.Contains(det.IdDetalle) && det.Estado != "CANCELADO")
+                                {
+                                    <a class="btn-action btn-view" asp-controller="Devolucion" asp-action="Create" asp-route-idDetalle="@det.IdDetalle" asp-route-volverAlquiler="true">Devolver</a>
+                                }
+                                <a class="btn-action btn-edit" asp-controller="DetalleAlquiler" asp-action="Edit" asp-route-id="@det.IdDetalle">Editar</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div class="section-card">
+    <div class="page-header" style="margin-bottom:12px;">
+        <h3 style="margin:0;">Pagos y Devoluciones de Garantía</h3>
+        <div class="toolbar-actions no-print">
+            @if (fin.SaldoPendiente > 0)
+            {
+                <a asp-controller="Pago" asp-action="Create" asp-route-idAlquiler="@alq.IdAlquiler" asp-route-volverAlquiler="true" class="btn btn-primary">+ Registrar Pago (Saldo: Bs @fin.SaldoPendiente.ToString("N2"))</a>
+            }
+            @if (fin.GarantiaDisponibleParaDevolver > 0)
+            {
+                <a asp-controller="Pago" asp-action="Create" asp-route-idAlquiler="@alq.IdAlquiler" asp-route-concepto="DEVOLUCION_GARANTIA" asp-route-volverAlquiler="true" class="btn btn-secondary">Devolver Garantía (Bs @fin.GarantiaDisponibleParaDevolver.ToString("N2"))</a>
+            }
+        </div>
+    </div>
+
+    @if (!Model.Pagos.Any())
+    {
+        <p style="color:var(--secondary-color); margin:0;">No hay pagos registrados para este alquiler.</p>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Concepto</th>
+                    <th>Método</th>
+                    <th>Monto</th>
+                    <th>Referencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Pagos)
+                {
+                    <tr>
+                        <td>@p.FechaPago.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@p.Concepto</td>
+                        <td>@p.MetodoPago</td>
+                        <td><strong>Bs @p.Monto.ToString("N2")</strong></td>
+                        <td>@(string.IsNullOrWhiteSpace(p.Referencia) ? "—" : p.Referencia)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@if (Model.Devoluciones.Any())
+{
+    <div class="section-card">
+        <h3>Devoluciones Registradas</h3>
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Vestido</th>
+                    <th>Estado Vestido</th>
+                    <th>Multa Retraso</th>
+                    <th>Multa Daño</th>
+                    <th>Total Multa</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dev in Model.Devoluciones)
+                {
+                    <tr>
+                        <td>@dev.FechaDevolucion.ToString("dd/MM/yyyy")</td>
+                        <td>@(dev.Detalle?.Vestido != null ? $"{dev.Detalle.Vestido.Codigo} - {dev.Detalle.Vestido.Nombre}" : "—")</td>
+                        <td>@dev.EstadoVestido</td>
+                        <td>Bs @dev.MultaRetraso.ToString("N2")</td>
+                        <td>Bs @dev.MultaDanio.ToString("N2")</td>
+                        <td><strong>Bs @dev.TotalMulta.ToString("N2")</strong></td>
+                        <td>@(string.IsNullOrWhiteSpace(dev.Observaciones) ? "—" : dev.Observaciones)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

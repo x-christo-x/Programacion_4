@@ -1,0 +1,45 @@
+@model IEnumerable<TiendaVestidos.Models.DetalleAlquiler>
+
+<h2>Lista de Detalles de Alquiler</h2>
+
+<p>
+    <a asp-action="Create">Crear nuevo detalle</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>Alquiler</th>
+            <th>Vestido</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Fin</th>
+            <th>Precio Alquiler</th>
+            <th>Descuento</th>
+            <th>Subtotal</th>
+            <th>Garantía</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@(item.Alquiler?.Cliente != null ? $"{item.Alquiler.Cliente.Nombres} {item.Alquiler.Cliente.Apellidos}" : item.Alquiler?.Estado ?? "—")</td>
+            <td>@(item.Vestido?.Nombre ?? item.Vestido?.Codigo ?? "—")</td>
+            <td>@item.FechaInicio.ToShortDateString()</td>
+            <td>@item.FechaFin.ToShortDateString()</td>
+            <td>@item.PrecioAlquiler.ToString("N2")</td>
+            <td>@item.Descuento.ToString("N2")</td>
+            <td>@item.Subtotal.ToString("N2")</td>
+            <td>@item.Garantia.ToString("N2")</td>
+            <td>@item.Estado</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdDetalle">Editar</a>
+                    <a class="btn-action btn-view" asp-action="Details" asp-route-id="@item.IdDetalle">Ver</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdDetalle">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

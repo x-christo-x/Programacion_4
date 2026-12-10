@@ -1,0 +1,42 @@
+@model IEnumerable<TiendaVestidos.Models.Cliente>
+
+<h2>Lista de Clientes</h2>
+
+<p>
+    <a asp-action="Create">Crear nuevo cliente</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>CI</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Dirección</th>
+            <th>Fecha Registro</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Ci</td>
+            <td>@item.Nombres</td>
+            <td>@item.Apellidos</td>
+            <td>@item.Telefono</td>
+            <td>@item.Correo</td>
+            <td>@item.Direccion</td>
+            <td>@item.FechaRegistro.ToShortDateString()</td>
+            <td>@(item.Activo ? "Sí" : "No")</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdCliente">Editar</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdCliente">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,76 @@
+@model TiendaVestidos.Models.Devolucion
+
+<h2>Detalle de la Devolución</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <h4>Devolución</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.IdDevolucion)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.IdDevolucion)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.IdDetalle)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.IdDetalle)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.FechaDevolucion)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.FechaDevolucion)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.EstadoVestido)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.EstadoVestido)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Detalle.Alquiler.IdAlquiler)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Detalle.Alquiler.IdAlquiler)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Detalle.Vestido.Codigo)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Detalle.Vestido.Codigo)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.MultaRetraso)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.MultaRetraso)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.MultaDanio)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.MultaDanio)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.TotalMulta)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.TotalMulta)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Observaciones)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Observaciones)
+            </dd>
+        </dl>
+    </div>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.IdDevolucion">Editar</a> |
+    <a asp-action="Index" asp-route-id="@Model.IdDevolucion">Volver a la lista</a>
+</div>

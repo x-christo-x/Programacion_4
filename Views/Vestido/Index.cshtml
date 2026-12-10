@@ -1,0 +1,108 @@
+@model IEnumerable<TiendaVestidos.Models.Vestido>
+@{
+    ViewData["Title"] = "Catálogo de Vestidos";
+    var fotos = ViewData["Fotos"] as Dictionary<int, string?> ?? new Dictionary<int, string?>();
+}
+
+<div class="page-header">
+    <h2>Catálogo de Vestidos</h2>
+    <div class="toolbar-actions">
+        <a asp-action="Create" class="btn btn-primary">+ Nuevo Vestido</a>
+    </div>
+</div>
+
+<form method="get" asp-action="Index" class="filter-bar">
+    <div class="filter-group">
+        <label for="buscar">Buscar</label>
+        <input type="text" id="buscar" name="buscar" value="@ViewData["Buscar"]" placeholder="Código, nombre o descripción..." />
+    </div>
+    <div class="filter-group">
+        <label for="idCategoria">Categoría</label>
+        <select id="idCategoria" name="idCategoria" asp-items="ViewBag.FiltroCategoria">
+            <option value="">Todas</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label for="idTalla">Talla</label>
+        <select id="idTalla" name="idTalla" asp-items="ViewBag.FiltroTalla">
+            <option value="">Todas</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label for="idColor">Color</label>
+        <select id="idColor" name="idColor" asp-items="ViewBag.FiltroColor">
+            <option value="">Todos</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado" asp-items="ViewBag.FiltroEstado">
+            <option value="">Todos</option>
+        </select>
+    </div>
+    <div class="toolbar-actions">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h3 class="empty-state-title">No se encontraron vestidos con esos criterios.</h3>
+        <a asp-action="Create" class="empty-state-btn">Registrar vestido</a>
+    </div>
+}
+else
+{
+    <div class="vestidos-grid">
+        @foreach (var item in Model)
+        {
+            var fotoUrl = fotos.TryGetValue(item.IdVestido, out var url) ? url : null;
+            var badgeClass = item.Estado switch
+            {
+                "OPERATIVO" => "badge-operativo",
+                "MANTENIMIENTO" => "badge-mantenimiento",
+                _ => "badge-baja"
+            };
+            <article class="vestido-card">
+                @if (!string.IsNullOrEmpty(fotoUrl))
+                {
+                    <img src="@fotoUrl" alt="Foto de @item.Nombre" class="vestido-card-img" />
+                }
+                else
+                {
+                    <div class="vestido-card-placeholder">
+                        <span>Sin foto</span>
+                        <small>@item.Codigo</small>
+                    </div>
+                }
+                <div class="vestido-card-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <small style="color:var(--secondary-color); font-weight:700;">@item.Codigo</small>
+                        <span class="badge-status @badgeClass">@item.Estado</span>
+                    </div>
+                    <h3 class="vestido-card-title">@item.Nombre</h3>
+                    <div class="vestido-card-meta">
+                        @(item.Categoria?.Nombre ?? "—") · Talla @(item.Talla?.Nombre ?? "—") · @(item.Color?.Nombre ?? "—")
+                    </div>
+                    <div class="vestido-card-prices">
+                        <div>
+                            <small style="color:var(--secondary-color);">Alquiler/día</small><br />
+                            <strong>Bs @item.PrecioAlquiler.ToString("N2")</strong>
+                        </div>
+                        <div style="text-align:right;">
+                            <small style="color:var(--secondary-color);">Garantía</small><br />
+                            <strong>Bs @item.Garantia.ToString("N2")</strong>
+                        </div>
+                    </div>
+                    <div class="table-actions" style="margin-top:8px;">
+                        <a class="btn-action btn-view" asp-action="Details" asp-route-id="@item.IdVestido">Ver</a>
+                        <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdVestido">Editar</a>
+                        <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdVestido">Eliminar</a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}

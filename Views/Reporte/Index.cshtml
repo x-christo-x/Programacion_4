@@ -1,0 +1,235 @@
+@model TiendaVestidos.Models.ViewModels.ReporteViewModel
+@{
+    ViewData["Title"] = "Reportes por Fechas";
+    var hoy = DateOnly.FromDateTime(DateTime.Now);
+    var hace7 = hoy.AddDays(-6);
+    var inicioMes = new DateOnly(hoy.Year, hoy.Month, 1);
+    var mesAntInicio = inicioMes.AddMonths(-1);
+    var mesAntFin = inicioMes.AddDays(-1);
+}
+
+<div class="page-header">
+    <div>
+        <h2 style="margin-bottom:4px;">Reportes Operativos y Financieros</h2>
+        <small style="color:var(--secondary-color);">Período: @Model.FechaDesde.ToString("dd/MM/yyyy") al @Model.FechaHasta.ToString("dd/MM/yyyy")</small>
+    </div>
+    <div class="toolbar-actions no-print">
+        <a asp-action="ExportarCsv" asp-route-fechaDesde="@Model.FechaDesde.ToString("yyyy-MM-dd")" asp-route-fechaHasta="@Model.FechaHasta.ToString("yyyy-MM-dd")" class="btn btn-secondary">Exportar CSV</a>
+        <button type="button" onclick="window.print()" class="btn btn-primary">Imprimir / PDF</button>
+    </div>
+</div>
+
+<form method="get" asp-action="Index" class="filter-bar no-print">
+    <div class="filter-group">
+        <label for="fechaDesde">Desde</label>
+        <input type="date" id="fechaDesde" name="fechaDesde" value="@Model.FechaDesde.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="filter-group">
+        <label for="fechaHasta">Hasta</label>
+        <input type="date" id="fechaHasta" name="fechaHasta" value="@Model.FechaHasta.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="toolbar-actions">
+        <button type="submit" class="btn btn-primary">Generar Reporte</button>
+        <a asp-action="Index" asp-route-fechaDesde="@hoy.ToString("yyyy-MM-dd")" asp-route-fechaHasta="@hoy.ToString("yyyy-MM-dd")" class="btn btn-secondary">Hoy</a>
+        <a asp-action="Index" asp-route-fechaDesde="@hace7.ToString("yyyy-MM-dd")" asp-route-fechaHasta="@hoy.ToString("yyyy-MM-dd")" class="btn btn-secondary">7 días</a>
+        <a asp-action="Index" asp-route-fechaDesde="@inicioMes.ToString("yyyy-MM-dd")" asp-route-fechaHasta="@hoy.ToString("yyyy-MM-dd")" class="btn btn-secondary">Este mes</a>
+        <a asp-action="Index" asp-route-fechaDesde="@mesAntInicio.ToString("yyyy-MM-dd")" asp-route-fechaHasta="@mesAntFin.ToString("yyyy-MM-dd")" class="btn btn-secondary">Mes anterior</a>
+        <a asp-action="Index" asp-route-fechaDesde="2026-10-01" asp-route-fechaHasta="2026-12-31" class="btn btn-secondary">Oct–Dic 2026</a>
+    </div>
+</form>
+
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Alquileres / Vestidos</div>
+        <div class="kpi-value">@Model.TotalAlquileres / @Model.TotalDetallesAlquiler</div>
+    </div>
+    <div class="kpi-card kpi-success">
+        <div class="kpi-label">Ingresos Brutos</div>
+        <div class="kpi-value">Bs @Model.IngresosBrutosPagos.ToString("N2")</div>
+    </div>
+    <div class="kpi-card kpi-warning">
+        <div class="kpi-label">Devoluciones Garantía</div>
+        <div class="kpi-value">Bs @Model.DevolucionesGarantia.ToString("N2")</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Multas Registradas</div>
+        <div class="kpi-value">Bs @Model.TotalMultasRegistradas.ToString("N2")</div>
+    </div>
+    <div class="kpi-card kpi-danger">
+        <div class="kpi-label">Costo Mantenimiento</div>
+        <div class="kpi-value">Bs @Model.CostoMantenimientos.ToString("N2")</div>
+    </div>
+    <div class="kpi-card @(Model.BalanceOperativo >= 0 ? "kpi-success" : "kpi-danger")">
+        <div class="kpi-label">Balance Neto</div>
+        <div class="kpi-value">Bs @Model.BalanceOperativo.ToString("N2")</div>
+    </div>
+</div>
+
+<div class="form-grid-2">
+    <div class="section-card">
+        <h4>Pagos por Concepto</h4>
+        @if (!Model.PagosPorConcepto.Any())
+        {
+            <p style="color:var(--secondary-color); margin:0;">Sin movimientos en el rango.</p>
+        }
+        else
+        {
+            <table class="table-custom">
+                <thead>
+                    <tr><th>Concepto</th><th>Cant.</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PagosPorConcepto)
+                    {
+                        <tr>
+                            <td>@item.Concepto</td>
+                            <td>@item.Cantidad</td>
+                            <td><strong>Bs @item.Total.ToString("N2")</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <div class="section-card">
+        <h4>Ingresos por Método de Pago</h4>
+        @if (!Model.PagosPorMetodo.Any())
+        {
+            <p style="color:var(--secondary-color); margin:0;">Sin ingresos en el rango.</p>
+        }
+        else
+        {
+            <table class="table-custom">
+                <thead>
+                    <tr><th>Método</th><th>Cant.</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PagosPorMetodo)
+                    {
+                        <tr>
+                            <td>@item.MetodoPago</td>
+                            <td>@item.Cantidad</td>
+                            <td><strong>Bs @item.Total.ToString("N2")</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<div class="section-card">
+    <h4>Vestidos Más Alquilados en el Período</h4>
+    @if (!Model.TopVestidos.Any())
+    {
+        <p style="color:var(--secondary-color); margin:0;">No hay detalles de alquiler en este rango de fechas.</p>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Código</th>
+                    <th>Vestido</th>
+                    <th>Veces Alquilado</th>
+                    <th>Ingreso Generado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model.TopVestidos)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(v.FotoUrl))
+                            {
+                                <img src="@v.FotoUrl" alt="@v.Nombre" class="thumb-sm" />
+                            }
+                            else
+                            {
+                                <span style="color:var(--secondary-color); font-size:0.75rem;">—</span>
+                            }
+                        </td>
+                        <td><strong>@v.Codigo</strong></td>
+                        <td><a asp-controller="Vestido" asp-action="Details" asp-route-id="@v.IdVestido">@v.Nombre</a></td>
+                        <td>@v.VecesAlquilado</td>
+                        <td><strong>Bs @v.IngresoGenerado.ToString("N2")</strong></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div class="section-card">
+    <h4>Detalle de Pagos en el Período (@Model.Pagos.Count)</h4>
+    @if (!Model.Pagos.Any())
+    {
+        <p style="color:var(--secondary-color); margin:0;">No se registraron pagos en estas fechas.</p>
+    }
+    else
+    {
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Alquiler</th>
+                    <th>Cliente</th>
+                    <th>Concepto</th>
+                    <th>Método</th>
+                    <th>Monto</th>
+                    <th>Referencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Pagos)
+                {
+                    <tr>
+                        <td>@p.FechaPago.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><a asp-controller="Alquiler" asp-action="Details" asp-route-id="@p.IdAlquiler">#@p.IdAlquiler</a></td>
+                        <td>@(p.Alquiler?.Cliente != null ? $"{p.Alquiler.Cliente.Nombres} {p.Alquiler.Cliente.Apellidos}" : "—")</td>
+                        <td>@p.Concepto</td>
+                        <td>@p.MetodoPago</td>
+                        <td><strong>Bs @p.Monto.ToString("N2")</strong></td>
+                        <td>@(string.IsNullOrWhiteSpace(p.Referencia) ? "—" : p.Referencia)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@if (Model.Devoluciones.Any())
+{
+    <div class="section-card">
+        <h4>Devoluciones y Multas en el Período (@Model.Devoluciones.Count)</h4>
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Vestido</th>
+                    <th>Cliente</th>
+                    <th>Estado Vestido</th>
+                    <th>Multa Retraso</th>
+                    <th>Multa Daño</th>
+                    <th>Total Multa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dev in Model.Devoluciones)
+                {
+                    <tr>
+                        <td>@dev.FechaDevolucion.ToString("dd/MM/yyyy")</td>
+                        <td>@(dev.Detalle?.Vestido != null ? $"{dev.Detalle.Vestido.Codigo} - {dev.Detalle.Vestido.Nombre}" : "—")</td>
+                        <td>@(dev.Detalle?.Alquiler?.Cliente != null ? $"{dev.Detalle.Alquiler.Cliente.Nombres} {dev.Detalle.Alquiler.Cliente.Apellidos}" : "—")</td>
+                        <td>@dev.EstadoVestido</td>
+                        <td>Bs @dev.MultaRetraso.ToString("N2")</td>
+                        <td>Bs @dev.MultaDanio.ToString("N2")</td>
+                        <td><strong>Bs @dev.TotalMulta.ToString("N2")</strong></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

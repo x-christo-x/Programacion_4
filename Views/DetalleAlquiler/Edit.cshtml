@@ -1,0 +1,88 @@
+@model TiendaVestidos.Models.DetalleAlquiler
+@{
+    ViewData["Title"] = "Editar Detalle de Alquiler";
+}
+
+<div class="page-header">
+    <h2>Editar Detalle #@Model.IdDetalle</h2>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <input type="hidden" asp-for="IdDetalle" />
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label asp-for="IdAlquiler" class="control-label">Alquiler</label>
+            <select asp-for="IdAlquiler" class="form-control" asp-items="ViewBag.Alquileres as SelectList"></select>
+            <span asp-validation-for="IdAlquiler" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="IdVestido" class="control-label">Vestido</label>
+            <select asp-for="IdVestido" id="selectVestido" class="form-control" asp-items="ViewBag.Vestidos as SelectList"></select>
+            <span asp-validation-for="IdVestido" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FechaInicio" class="control-label">Fecha de Inicio</label>
+            <input asp-for="FechaInicio" id="fechaInicio" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="FechaInicio" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FechaFin" class="control-label">Fecha de Fin</label>
+            <input asp-for="FechaFin" id="fechaFin" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="FechaFin" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PrecioAlquiler" class="control-label">Precio Alquiler (Bs)</label>
+            <input asp-for="PrecioAlquiler" id="precioAlquiler" type="number" step="0.01" min="0.01" class="form-control" />
+            <span asp-validation-for="PrecioAlquiler" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Descuento" class="control-label">Descuento (Bs)</label>
+            <input asp-for="Descuento" id="descuento" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="Descuento" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Garantia" class="control-label">Garantía (Bs)</label>
+            <input asp-for="Garantia" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="Garantia" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Estado" class="control-label">Estado</label>
+            <select asp-for="Estado" class="form-control" asp-items="ViewBag.Estados"></select>
+            <span asp-validation-for="Estado" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="toolbar-actions" style="margin-top:14px;">
+        <button type="button" id="btnRecalcular" class="btn btn-secondary">Recalcular precio por días</button>
+        <input type="submit" value="Guardar Cambios" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            const selectVestido = document.getElementById("selectVestido");
+            const fechaInicio = document.getElementById("fechaInicio");
+            const fechaFin = document.getElementById("fechaFin");
+            const precioInput = document.getElementById("precioAlquiler");
+            const btnRecalcular = document.getElementById("btnRecalcular");
+
+            btnRecalcular.addEventListener("click", async () => {
+                const id = selectVestido.value;
+                if (!id || !fechaInicio.value || !fechaFin.value) return;
+                const resp = await fetch(`/Vestido/ObtenerDatos/${id}`);
+                if (!resp.ok) return;
+                const data = await resp.json();
+                const d1 = new Date(fechaInicio.value + "T00:00:00");
+                const d2 = new Date(fechaFin.value + "T00:00:00");
+                const dias = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1);
+                precioInput.value = ((Number(data.precioAlquiler) || 0) * dias).toFixed(2);
+            });
+        })();
+    </script>
+}

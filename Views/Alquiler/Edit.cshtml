@@ -1,0 +1,37 @@
+@model TiendaVestidos.Models.Alquiler
+
+<h2>Editar alquiler</h2>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <input type="hidden" asp-for="IdAlquiler" />
+    <div class="form-group">
+        <label asp-for="IdCliente" class="control-label"></label>
+        <select asp-for="IdCliente" class="form-control" asp-items="ViewBag.Clientes as SelectList"></select>
+        <span asp-validation-for="IdCliente" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="IdEmpleado" class="control-label"></label>
+        <select asp-for="IdEmpleado" class="form-control" asp-items="ViewBag.Empleados as SelectList"></select>
+        <span asp-validation-for="IdEmpleado" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FechaRegistro" class="control-label">Fecha de Registro</label>
+        <input asp-for="FechaRegistro" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="FechaRegistro" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Estado" class="control-label"></label>
+        <select asp-for="Estado" class="form-control" asp-items="ViewBag.Estados"></select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Observaciones" class="control-label"></label>
+        <textarea asp-for="Observaciones" class="form-control"></textarea>
+        <span asp-validation-for="Observaciones" class="text-danger"></span>
+    </div>
+    <div>
+        <input type="submit" value="Guardar" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

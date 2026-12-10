@@ -1,0 +1,43 @@
+@model TiendaVestidos.Models.Empleado
+
+<h2>Eliminar empleado</h2>
+
+<h3>¿Estás seguro de que quieres eliminar este empleado?</h3>
+<div>
+    <h4>Empleado</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdEmpleado)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdEmpleado)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Ci)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Ci)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Nombres)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Nombres)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Apellidos)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Apellidos)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdEmpleado" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

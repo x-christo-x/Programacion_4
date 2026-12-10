@@ -1,0 +1,46 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace TiendaVestidos.Models
+{
+    public class Vestido
+    {
+        [Key]
+        public int IdVestido { get; set; }
+
+        [Required]
+        [StringLength(15)]
+        public string Codigo { get; set; } = string.Empty;
+
+        [Required]
+        [StringLength(100)]
+        public string Nombre { get; set; } = string.Empty;
+
+        [StringLength(500)]
+        public string? Descripcion { get; set; }
+
+        public decimal PrecioCompra { get; set; }
+
+        public decimal PrecioAlquiler { get; set; }
+
+        public decimal Garantia { get; set; } = 0;
+
+        public DateOnly FechaAdquisicion { get; set; } = DateOnly.FromDateTime(DateTime.Now);
+
+        [StringLength(20)]
+        public string Estado { get; set; } = "OPERATIVO";
+
+        public int IdCategoria { get; set; }
+        public int IdTalla { get; set; }
+        public int IdColor { get; set; }
+
+        // URL pública de la foto en Supabase Storage
+        [StringLength(500)]
+        public string? FotoUrl { get; set; }
+
+        public virtual Categoria? Categoria { get; set; }
+        public virtual Talla? Talla { get; set; }
+        public virtual Color? Color { get; set; }
+    }
+}

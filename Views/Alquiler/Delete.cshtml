@@ -1,0 +1,55 @@
+@model TiendaVestidos.Models.Alquiler
+
+<h2>Eliminar alquiler</h2>
+
+<h3>¿Estás seguro de que quieres eliminar este alquiler?</h3>
+<div>
+    <h4>Alquiler</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdAlquiler)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdAlquiler)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Cliente.Nombres)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Cliente.Nombres)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Empleado.Nombres)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Empleado.Nombres)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FechaRegistro)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FechaRegistro)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Observaciones)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Observaciones)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdAlquiler" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

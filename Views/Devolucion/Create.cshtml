@@ -1,0 +1,117 @@
+@model TiendaVestidos.Models.Devolucion
+@{
+    ViewData["Title"] = "Registrar Devolución";
+    var volverAlquiler = ViewData["VolverAlquiler"] as bool? ?? false;
+}
+
+<div class="page-header">
+    <h2>Registrar Devolución de Vestido</h2>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+</div>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+    <input type="hidden" name="volverAlquiler" value="@volverAlquiler.ToString().ToLower()" />
+
+    <div id="detalleInfoBox" class="summary-box" style="display:none;">
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span>Vestido</span>
+                <strong id="devVestidoLbl">—</strong>
+            </div>
+            <div class="summary-item">
+                <span>Fecha Pactada de Devolución</span>
+                <strong id="devFechaFinLbl">—</strong>
+            </div>
+            <div class="summary-item">
+                <span>Días de Retraso</span>
+                <strong id="devRetrasoLbl">0 días</strong>
+            </div>
+            <div class="summary-item">
+                <span>Garantía del Detalle</span>
+                <strong id="devGarantiaLbl">Bs 0.00</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-grid-2">
+        <div class="form-group">
+            <label asp-for="IdDetalle" class="control-label">Vestido / Detalle de Alquiler</label>
+            <select asp-for="IdDetalle" id="selectDetalle" class="form-control" asp-items="ViewBag.IdDetalle"></select>
+            <span asp-validation-for="IdDetalle" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="FechaDevolucion" class="control-label">Fecha de Devolución</label>
+            <input asp-for="FechaDevolucion" id="fechaDevolucion" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+            <span asp-validation-for="FechaDevolucion" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="EstadoVestido" class="control-label">Estado del Vestido</label>
+            <select asp-for="EstadoVestido" class="form-control" asp-items="ViewBag.EstadoVestido"></select>
+            <span asp-validation-for="EstadoVestido" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="MultaRetraso" class="control-label">Multa por Retraso (Bs)</label>
+            <input asp-for="MultaRetraso" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="MultaRetraso" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="MultaDanio" class="control-label">Multa por Daño (Bs)</label>
+            <input asp-for="MultaDanio" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="MultaDanio" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Observaciones" class="control-label">Observaciones</label>
+        <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Observaciones" class="text-danger"></span>
+    </div>
+
+    <div class="toolbar-actions" style="margin-top:14px;">
+        <input type="submit" value="Registrar Devolución" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (() => {
+            const selectDetalle = document.getElementById("selectDetalle");
+            const fechaDevolucion = document.getElementById("fechaDevolucion");
+            const box = document.getElementById("detalleInfoBox");
+            let fechaFinEsperada = null;
+
+            const actualizarRetraso = () => {
+                if (!fechaFinEsperada || !fechaDevolucion.value) return;
+                const dFin = new Date(fechaFinEsperada + "T00:00:00");
+                const dDev = new Date(fechaDevolucion.value + "T00:00:00");
+                const dias = Math.max(0, Math.round((dDev - dFin) / (1000 * 60 * 60 * 24)));
+                const lbl = document.getElementById("devRetrasoLbl");
+                lbl.textContent = dias + (dias === 1 ? " día" : " días");
+                lbl.style.color = dias > 0 ? "var(--accent-color)" : "var(--success-color)";
+            };
+
+            const cargarDetalle = async () => {
+                const id = selectDetalle.value;
+                if (!id) return;
+                try {
+                    const resp = await fetch(`/Devolucion/ObtenerDatosDetalle?idDetalle=${id}`);
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    box.style.display = "block";
+                    fechaFinEsperada = data.fechaFin;
+                    document.getElementById("devVestidoLbl").textContent = data.vestido;
+                    document.getElementById("devFechaFinLbl").textContent = data.fechaFin;
+                    document.getElementById("devGarantiaLbl").textContent = "Bs " + Number(data.garantia).toFixed(2);
+                    actualizarRetraso();
+                } catch { /* ignore */ }
+            };
+
+            selectDetalle.addEventListener("change", cargarDetalle);
+            fechaDevolucion.addEventListener("change", actualizarRetraso);
+            cargarDetalle();
+        })();
+    </script>
+}

@@ -1,0 +1,30 @@
+@model IEnumerable<TiendaVestidos.Models.Categoria>
+
+<h2>Lista de Categorías</h2>
+
+<p>
+    <a asp-action="Create">Crear nueva categoría</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.Descripcion</td>
+            <td>
+                <div class="table-actions">
+                    <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdCategoria">Editar</a>
+                    <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdCategoria">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

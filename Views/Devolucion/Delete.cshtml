@@ -1,0 +1,67 @@
+@model TiendaVestidos.Models.Devolucion
+
+<h2>Eliminar devolución</h2>
+
+<h3>¿Estás seguro de que quieres eliminar esta devolución?</h3>
+<div>
+    <h4>Devolución</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.IdDevolucion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.IdDevolucion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Detalle.IdDetalle)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Detalle.IdDetalle)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FechaDevolucion)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FechaDevolucion)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.EstadoVestido)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.EstadoVestido)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.MultaRetraso)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.MultaRetraso)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.MultaDanio)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.MultaDanio)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.TotalMulta)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.TotalMulta)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Observaciones)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Observaciones)
+        </dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdDevolucion" />
+    <div class="form-group">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
