@@ -12,7 +12,6 @@ C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Relea
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\appsettings.json
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\TiendaVestidos.staticwebassets.runtime.json
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\TiendaVestidos.staticwebassets.endpoints.json
-C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\TiendaVestidos.exe
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\TiendaVestidos.deps.json
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\TiendaVestidos.runtimeconfig.json
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\TiendaVestidos.dll
@@ -45,7 +44,6 @@ C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Relea
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\scopedcss\projectbundle\TiendaVestidos.bundle.scp.css
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\compressed\n8g8d1kpjk-{0}-i8xcnreq6g-i8xcnreq6g.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\compressed\w4xcg3kkjk-{0}-zpkgn8czbs-zpkgn8czbs.gz
-C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\compressed\sc7pzfj5te-{0}-96caysrqfd-96caysrqfd.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\compressed\qi6fevemt3-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\compressed\5g0hiyfxv7-{0}-6dx07ky2sm-6dx07ky2sm.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\compressed\e272xwsa11-{0}-m63nr5e1wm-m63nr5e1wm.gz
@@ -120,3 +118,5 @@ C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Relea
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\TiendaVestidos.pdb
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\TiendaVestidos.genruntimeconfig.cache
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\ref\TiendaVestidos.dll
+C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Release\net11.0\TiendaVestidos.exe
+C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Release\net11.0\compressed\sc7pzfj5te-{0}-7gr3tk0wsm-7gr3tk0wsm.gz

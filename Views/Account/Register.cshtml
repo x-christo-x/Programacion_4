@@ -1,0 +1,92 @@
+@using TiendaVestidos.Controllers
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Crear Cuenta";
+}
+
+<div class="auth-wrapper">
+    <div class="card auth-card animate-fade-in-up" style="max-width:500px;">
+        <div class="auth-header">
+            <h2>Crear Cuenta</h2>
+            <p class="auth-subtitle">Glaomur Atelier · Registro de Cliente</p>
+        </div>
+        <div class="card-body">
+            <form asp-action="Register" asp-controller="Account" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-error" role="alert"></div>
+
+                <div class="form-group">
+                    <label asp-for="Nombres" class="form-label"></label>
+                    <input asp-for="Nombres" class="form-control" placeholder="Tu nombre (será tu usuario)" />
+                    <span asp-validation-for="Nombres" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Apellidos" class="form-label"></label>
+                    <input asp-for="Apellidos" class="form-control" placeholder="Tus apellidos" />
+                    <span asp-validation-for="Apellidos" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Ci" class="form-label"></label>
+                    <div class="password-input-wrap">
+                        <input asp-for="Ci" id="registerCi" class="form-control" type="password" placeholder="Tu número de CI (será tu contraseña)" />
+                        <button type="button" class="password-toggle-btn" id="toggleCiBtn" aria-label="Mostrar u ocultar CI" title="Mostrar u ocultar CI">
+                            <svg id="ciEyeOpen" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-7.5 9.75-7.5S21.75 12 21.75 12s-3.75 7.5-9.75 7.5S2.25 12 2.25 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg id="ciEyeClosed" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="display:none;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.58 10.58a3 3 0 004.24 4.24M9.88 4.24A9.77 9.77 0 0112 4c6 0 9.75 8 9.75 8a17.4 17.4 0 01-3.17 4.49M6.61 6.61A17.4 17.4 0 002.25 12s3.75 8 9.75 8a9.7 9.7 0 004.39-1.03" />
+                            </svg>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Ci" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Telefono" class="form-label"></label>
+                    <input asp-for="Telefono" class="form-control" placeholder="Ej. 68774438" />
+                    <span asp-validation-for="Telefono" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Correo" class="form-label"></label>
+                    <input asp-for="Correo" class="form-control" placeholder="correo@ejemplo.com" />
+                    <span asp-validation-for="Correo" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Direccion" class="form-label"></label>
+                    <input asp-for="Direccion" class="form-control" placeholder="Dirección para entregas (opcional)" />
+                    <span asp-validation-for="Direccion" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Crear Cuenta</button>
+            </form>
+        </div>
+        <div class="card-footer">
+            ¿Ya tienes cuenta? <a asp-action="Login" asp-controller="Account" style="font-weight:600;">Iniciar sesión</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const btn = document.getElementById('toggleCiBtn');
+            const input = document.getElementById('registerCi');
+            const openIcon = document.getElementById('ciEyeOpen');
+            const closedIcon = document.getElementById('ciEyeClosed');
+            if (!btn || !input) return;
+
+            btn.addEventListener('click', function () {
+                const isPwd = input.type === 'password';
+                input.type = isPwd ? 'text' : 'password';
+                openIcon.style.display = isPwd ? 'none' : 'block';
+                closedIcon.style.display = isPwd ? 'block' : 'none';
+            });
+        })();
+    </script>
+}

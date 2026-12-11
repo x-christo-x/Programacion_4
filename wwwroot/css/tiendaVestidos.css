@@ -1393,3 +1393,56 @@ hr {
   color: var(--accent-color);
   font-weight: 500;
 }
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap .form-control {
+  padding-right: 44px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--secondary-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.password-toggle-btn:hover {
+  color: var(--brand-color);
+  background-color: var(--brand-soft);
+}
+
+.push-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  max-width: 380px;
+  background: #141312;
+  color: #ffffff;
+  border: 2px solid var(--brand-accent);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: 0 14px 36px rgba(20, 19, 18, 0.35);
+  animation: fadeInUp 0.25s ease-out forwards;
+}
+
+.push-toast-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: #f3d9a4;
+  margin-bottom: 4px;
+}

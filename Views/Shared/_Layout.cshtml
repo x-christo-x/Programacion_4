@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Http
     <!-- Hoja de estilos principal estilo Boutique Editorial -->
     <link rel="stylesheet" href="~/css/tiendaVestidos.css" asp-append-version="true" />
     <!-- Mejoras estéticas adicionales -->
@@ -32,20 +34,16 @@
                         <a class="nav-link" asp-area="" asp-controller="Vestido" asp-action="Index"
                            aria-current="@(currentController == "Vestido" ? "page" : null)">Vestidos</a>
                     </li>
-                    <li class="nav-item" id="liCliente">
-                        @if (HttpContext.User?.Identity?.IsAuthenticated == true)
+                    <li class="nav-item" id="navCliente">
+                        @if (User?.Identity?.IsAuthenticated == true)
                         {
-                            var userRole = Context.User?.FindFirst(ClaimTypes.Role)?.Value;
+                            var userRole = User?.FindFirst(ClaimTypes.Role)?.Value;
                             
-                            <!-- Cliente: solo vestidos y reservar -->
-                            <li class="nav-item" @(userRole == "Cliente" ? "" : "style.display='none'">
-                                <a class="nav-link" asp-area="" asp-controller="Cliente" asp-action="Index"
-                                   aria-current="@(currentController == "Cliente" ? "page" : null)">Clientes</a>
-                            </li>
-                            
-                            <!-- Estado de reserva para cliente -->
-                            @if (userRole == "Cliente")
-                            {
+                            <text>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Cliente" asp-action="Index"
+                                       aria-current="@(currentController == "Cliente" ? "page" : null)">Clientes</a>
+                                </li>
                                 <li class="nav-item">
                                     <a class="nav-link" asp-area="" asp-controller="DetalleAlquiler" asp-action="Index"
                                        aria-current">Reservas</a>
@@ -55,29 +53,22 @@
                                         <small>📱 <b>WhatsApp:</b> +591 68774438</small>
                                     </button>
                                 </li>
-                            }
-                            
-                            <!-- Admin: reportes -->
-                            <li class="nav-item" @(userRole == "Admin" ? "" : "style.display='none'">
-                                <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="Index"
-                                   aria-current">Reportes</a>
-                            </li>
-                        }
-                        else
-                        {
-                            <a class="nav-link" asp-area="" asp-controller="Vestido" asp-action="Index"
-                               aria-current">Vestidos</a>
+                            </text>
                         }
                     }
                     else
                     {
-                        <a class="nav-link" asp-area="" asp-controller="Vestido" asp-action="Index"
-                           aria-current">Vestidos</a>
+                        <text>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Vestido" asp-action="Index"
+                                   aria-current">Vestidos</a>
+                            </li>
+                        </text>
                     }
                 </li>
                 </ul>
                 <li class="nav-item">
-                    @if (HttpContext.User?.Identity?.IsAuthenticated == true)
+                    @if (User?.Identity?.IsAuthenticated == true)
                     {
                         <form asp-action="Logout" asp-controller="Account" method="post" class="nav-logout-form">
                             <button type="submit" class="nav-link nav-logout-btn">
