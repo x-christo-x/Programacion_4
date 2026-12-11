@@ -1,7 +1,7 @@
 @model TiendaVestidos.Models.Vestido
 @{
     ViewData["Title"] = "Detalle del Vestido";
-    var fotoUrl = ViewData["FotoUrl"] as string;
+    var fotoRuta = ViewData["FotoRuta"] as string;
     var historialAlquileres = ViewData["HistorialAlquileres"] as List<TiendaVestidos.Models.DetalleAlquiler> ?? new();
     var historialMantenimientos = ViewData["HistorialMantenimientos"] as List<TiendaVestidos.Models.Mantenimiento> ?? new();
 }
@@ -17,9 +17,9 @@
 
 <div class="form-grid-2" style="margin-bottom:20px;">
     <div class="section-card" style="text-align:center;">
-        @if (!string.IsNullOrEmpty(fotoUrl))
+        @if (!string.IsNullOrEmpty(fotoRuta))
         {
-            <img src="@fotoUrl" alt="Foto de @Model.Nombre" style="max-width:100%; max-height:360px; border-radius:var(--radius-md); object-fit:cover;" />
+            <img src="@fotoRuta" alt="Foto de @Model.Nombre" style="max-width:100%; max-height:360px; border-radius:var(--radius-md); object-fit:cover;" />
         }
         else
         {

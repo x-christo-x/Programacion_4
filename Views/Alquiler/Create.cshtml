@@ -5,6 +5,11 @@
 <form asp-action="Create">
     <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
     <div class="form-group">
+        <label asp-for="Codigo" class="control-label">Código / Identificador de Ticket (opcional)</label>
+        <input asp-for="Codigo" class="form-control" placeholder="Se genera automático (ej. ALQ-00021) si lo dejas vacío" />
+        <span asp-validation-for="Codigo" class="text-danger"></span>
+    </div>
+    <div class="form-group">
         <label asp-for="IdCliente" class="control-label"></label>
         <select asp-for="IdCliente" class="form-control" asp-items="ViewBag.Clientes as SelectList"></select>
         <span asp-validation-for="IdCliente" class="text-danger"></span>

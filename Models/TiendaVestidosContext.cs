@@ -102,7 +102,7 @@ namespace TiendaVestidos.Models
                 entity.Property(e => e.IdCategoria).HasColumnName("id_categoria");
                 entity.Property(e => e.IdTalla).HasColumnName("id_talla");
                 entity.Property(e => e.IdColor).HasColumnName("id_color");
-                entity.Property(e => e.FotoUrl).HasColumnName("fotourl").HasMaxLength(500).IsRequired(false);
+                entity.Property(e => e.FotoStorage).HasColumnName("foto_storage").HasMaxLength(255).IsRequired(false);
 
                 // Foreign keys
                 entity.HasOne(e => e.Categoria).WithMany().HasForeignKey(e => e.IdCategoria).OnDelete(DeleteBehavior.Restrict);
@@ -116,6 +116,8 @@ namespace TiendaVestidos.Models
                 entity.ToTable("alquiler");
                 entity.HasKey(e => e.IdAlquiler);
                 entity.Property(e => e.IdAlquiler).HasColumnName("id_alquiler").ValueGeneratedOnAdd();
+                entity.Property(e => e.Codigo).HasColumnName("codigo").HasMaxLength(25).IsRequired().IsUnicode(false);
+                entity.HasIndex(e => e.Codigo).IsUnique();
                 entity.Property(e => e.IdCliente).HasColumnName("id_cliente");
                 entity.Property(e => e.IdEmpleado).HasColumnName("id_empleado");
                 entity.Property(e => e.FechaRegistro).HasColumnName("fecha_registro").HasDefaultValueSql("CURRENT_TIMESTAMP");

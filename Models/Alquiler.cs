@@ -10,6 +10,11 @@ namespace TiendaVestidos.Models
         [Column("id_alquiler")]
         public int IdAlquiler { get; set; }
 
+        [StringLength(25)]
+        [Column("codigo")]
+        [Display(Name = "Código / Ticket")]
+        public string Codigo { get; set; } = string.Empty;
+
         [Required]
         [Column("id_cliente")]
         public int IdCliente { get; set; }

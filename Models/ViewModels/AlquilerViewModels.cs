@@ -17,5 +17,7 @@ namespace TiendaVestidos.Models.ViewModels
         public List<Devolucion> Devoluciones { get; set; } = new();
         public Dictionary<int, string?> FotosPorVestido { get; set; } = new();
         public ResumenFinancieroAlquiler Finanzas { get; set; } = new();
+        public string CodigoBarrasSvg { get; set; } = string.Empty;
+        public string CodigoQrSvg { get; set; } = string.Empty;
     }
 }

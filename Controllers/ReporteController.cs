@@ -10,10 +10,12 @@ namespace TiendaVestidos.Controllers
     public class ReporteController : Controller
     {
         private readonly TiendaVestidosContext _context;
+        private readonly IVestidoStorageService _storage;
 
-        public ReporteController(TiendaVestidosContext context)
+        public ReporteController(TiendaVestidosContext context, IVestidoStorageService storage)
         {
             _context = context;
+            _storage = storage;
         }
 
         private (DateOnly Desde, DateOnly Hasta) NormalizarRango(DateOnly? fechaDesde, DateOnly? fechaHasta)
@@ -102,15 +104,17 @@ namespace TiendaVestidos.Controllers
                 .OrderByDescending(x => x.Total)
                 .ToList();
 
+            var objetosBucket = await _storage.ListarObjetosAsync();
+
             var topVestidos = detalles
                 .Where(d => d.Vestido != null)
-                .GroupBy(d => new { d.IdVestido, d.Vestido!.Codigo, d.Vestido.Nombre, d.Vestido.FotoUrl })
+                .GroupBy(d => d.Vestido!)
                 .Select(g => new ReporteTopVestidoItem
                 {
                     IdVestido = g.Key.IdVestido,
                     Codigo = g.Key.Codigo,
                     Nombre = g.Key.Nombre,
-                    FotoUrl = string.IsNullOrWhiteSpace(g.Key.FotoUrl) ? null : g.Key.FotoUrl,
+                    FotoStorage = _storage.ObtenerRutaImagen(_storage.ResolverNombreObjeto(g.Key, objetosBucket)),
                     VecesAlquilado = g.Count(),
                     IngresoGenerado = g.Sum(x => x.Subtotal)
                 })

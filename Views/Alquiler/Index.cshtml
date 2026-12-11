@@ -13,8 +13,8 @@
 
 <form method="get" asp-action="Index" class="filter-bar">
     <div class="filter-group">
-        <label for="buscar">Buscar cliente, CI o #</label>
-        <input type="text" id="buscar" name="buscar" value="@ViewData["Buscar"]" placeholder="Ej. María, 1234567, o #5..." />
+        <label for="buscar">Escanear ticket, o buscar cliente / CI / #</label>
+        <input type="text" id="buscar" name="buscar" value="@ViewData["Buscar"]" placeholder="Ej. ALQ-00001, María, 1234567..." autocomplete="off" />
     </div>
     <div class="filter-group">
         <label for="estado">Estado</label>
@@ -23,7 +23,7 @@
         </select>
     </div>
     <div class="toolbar-actions">
-        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <button type="submit" class="btn btn-primary">Buscar / Filtrar</button>
         <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
     </div>
 </form>
@@ -47,6 +47,7 @@ else
     <table class="table-custom">
         <thead>
             <tr>
+                <th>Identificador</th>
                 <th>#</th>
                 <th>Cliente</th>
                 <th>Empleado</th>
@@ -70,7 +71,12 @@ else
                 _ => "badge-cancelado"
             };
             <tr>
-                <td><strong>#@alq.IdAlquiler</strong></td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@alq.IdAlquiler" class="ticket-badge" title="Ver detalles y código QR/barras">
+                        @alq.Codigo
+                    </a>
+                </td>
+                <td>#@alq.IdAlquiler</td>
                 <td>@(alq.Cliente != null ? $"{alq.Cliente.Nombres} {alq.Cliente.Apellidos}" : "—")</td>
                 <td>@(alq.Empleado != null ? $"{alq.Empleado.Nombres} {alq.Empleado.Apellidos}" : "—")</td>
                 <td>@alq.FechaRegistro.ToString("dd/MM/yyyy")</td>
@@ -86,6 +92,7 @@ else
                 <td>
                     <div class="table-actions">
                         <a class="btn-action btn-view" asp-action="Details" asp-route-id="@alq.IdAlquiler">Gestionar</a>
+                        <a class="btn-action btn-secondary" asp-action="Ticket" asp-route-id="@alq.IdAlquiler" title="Comprobante con código QR y barras">Ticket/QR</a>
                         <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@alq.IdAlquiler">Editar</a>
                         <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@alq.IdAlquiler">Eliminar</a>
                     </div>

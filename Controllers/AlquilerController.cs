@@ -10,10 +10,12 @@ namespace TiendaVestidos.Controllers
     public class AlquilerController : Controller
     {
         private readonly TiendaVestidosContext _context;
+        private readonly IVestidoStorageService _storage;
 
-        public AlquilerController(TiendaVestidosContext context)
+        public AlquilerController(TiendaVestidosContext context, IVestidoStorageService storage)
         {
             _context = context;
+            _storage = storage;
         }
 
         // GET: Alquiler
@@ -26,8 +28,18 @@ namespace TiendaVestidos.Controllers
 
             if (!string.IsNullOrWhiteSpace(buscar))
             {
-                var term = buscar.Trim().ToLower();
+                var codigoExtraido = CodigoTicketHelper.ExtraerCodigoDeBusqueda(buscar);
+                var coincidenciaExacta = await _context.Alquiler
+                    .FirstOrDefaultAsync(a => a.Codigo.ToLower() == codigoExtraido.ToLower());
+
+                if (coincidenciaExacta != null)
+                {
+                    return RedirectToAction(nameof(Details), new { id = coincidenciaExacta.IdAlquiler });
+                }
+
+                var term = codigoExtraido.ToLower();
                 query = query.Where(a =>
+                    a.Codigo.ToLower().Contains(term) ||
                     (a.Cliente != null && (
                         a.Cliente.Nombres.ToLower().Contains(term) ||
                         a.Cliente.Apellidos.ToLower().Contains(term) ||
@@ -69,14 +81,38 @@ namespace TiendaVestidos.Controllers
             return View(lista);
         }
 
-        // GET: Alquiler/Details/5
-        public async Task<IActionResult> Details(int? id)
+        // GET: Alquiler/BuscarTicket?codigo=ALQ-00001
+        [HttpGet]
+        public async Task<IActionResult> BuscarTicket(string? codigo, bool abrirComprobante = false)
         {
-            if (id == null)
+            var limpio = CodigoTicketHelper.ExtraerCodigoDeBusqueda(codigo);
+            if (string.IsNullOrWhiteSpace(limpio))
             {
-                return NotFound();
+                TempData["Error"] = "Ingresa o escanea un código de ticket válido.";
+                return RedirectToAction(nameof(Index));
             }
 
+            var alquiler = await _context.Alquiler
+                .FirstOrDefaultAsync(a => a.Codigo.ToLower() == limpio.ToLower());
+
+            if (alquiler == null && int.TryParse(limpio.TrimStart('#'), out var idNumerico))
+            {
+                alquiler = await _context.Alquiler.FirstOrDefaultAsync(a => a.IdAlquiler == idNumerico);
+            }
+
+            if (alquiler == null)
+            {
+                TempData["Error"] = $"No se encontró ningún alquiler con el código '{limpio}'.";
+                return RedirectToAction(nameof(Index), new { buscar = limpio });
+            }
+
+            return abrirComprobante
+                ? RedirectToAction(nameof(Ticket), new { id = alquiler.IdAlquiler })
+                : RedirectToAction(nameof(Details), new { id = alquiler.IdAlquiler });
+        }
+
+        private async Task<AlquilerDetalleCompletoViewModel?> ConstruirDetalleCompletoAsync(int id)
+        {
             var alquiler = await _context.Alquiler
                 .Include(a => a.Cliente)
                 .Include(a => a.Empleado)
@@ -84,11 +120,16 @@ namespace TiendaVestidos.Controllers
 
             if (alquiler == null)
             {
-                return NotFound();
+                return null;
             }
 
             var detalles = await _context.DetalleAlquiler
                 .Include(d => d.Vestido)
+                .ThenInclude(v => v!.Categoria)
+                .Include(d => d.Vestido)
+                .ThenInclude(v => v!.Talla)
+                .Include(d => d.Vestido)
+                .ThenInclude(v => v!.Color)
                 .Where(d => d.IdAlquiler == alquiler.IdAlquiler)
                 .OrderBy(d => d.IdDetalle)
                 .ToListAsync();
@@ -107,25 +148,64 @@ namespace TiendaVestidos.Controllers
                 .OrderByDescending(dev => dev.FechaDevolucion)
                 .ToListAsync();
 
+            var objetosBucket = await _storage.ListarObjetosAsync();
             var fotos = detalles
                 .Where(d => d.Vestido != null)
                 .GroupBy(d => d.IdVestido)
                 .ToDictionary(
                     g => g.Key,
-                    g => string.IsNullOrWhiteSpace(g.First().Vestido!.FotoUrl) ? null : g.First().Vestido!.FotoUrl);
+                    g => _storage.ObtenerRutaImagen(_storage.ResolverNombreObjeto(g.First().Vestido!, objetosBucket)));
 
             var finanzas = await AlquilerFinanzasHelper.CalcularResumenAsync(_context, alquiler.IdAlquiler)
                 ?? new ResumenFinancieroAlquiler();
 
-            var vm = new AlquilerDetalleCompletoViewModel
+            var codigo = string.IsNullOrWhiteSpace(alquiler.Codigo)
+                ? CodigoTicketHelper.FormatearCodigoTicket(alquiler.IdAlquiler)
+                : alquiler.Codigo;
+
+            return new AlquilerDetalleCompletoViewModel
             {
                 Alquiler = alquiler,
                 Detalles = detalles,
                 Pagos = pagos,
                 Devoluciones = devoluciones,
                 FotosPorVestido = fotos,
-                Finanzas = finanzas
+                Finanzas = finanzas,
+                CodigoBarrasSvg = CodigoTicketHelper.GenerarCodigoBarrasSvg(codigo),
+                CodigoQrSvg = CodigoTicketHelper.GenerarQrSvg(codigo, 148)
             };
+        }
+
+        // GET: Alquiler/Details/5
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var vm = await ConstruirDetalleCompletoAsync(id.Value);
+            if (vm == null)
+            {
+                return NotFound();
+            }
+
+            return View(vm);
+        }
+
+        // GET: Alquiler/Ticket/5
+        public async Task<IActionResult> Ticket(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var vm = await ConstruirDetalleCompletoAsync(id.Value);
+            if (vm == null)
+            {
+                return NotFound();
+            }
 
             return View(vm);
         }
@@ -212,15 +292,38 @@ namespace TiendaVestidos.Controllers
         // POST: Alquiler/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdAlquiler,IdCliente,IdEmpleado,FechaRegistro,Estado,Observaciones")] Alquiler alquiler)
+        public async Task<IActionResult> Create([Bind("IdAlquiler,Codigo,IdCliente,IdEmpleado,FechaRegistro,Estado,Observaciones")] Alquiler alquiler)
         {
+            var codigoManual = alquiler.Codigo?.Trim().ToUpperInvariant();
+            var generarAutomatico = string.IsNullOrWhiteSpace(codigoManual);
+
+            if (!generarAutomatico)
+            {
+                var existeCodigo = await _context.Alquiler.AnyAsync(a => a.Codigo.ToLower() == codigoManual!.ToLower());
+                if (existeCodigo)
+                {
+                    ModelState.AddModelError(nameof(alquiler.Codigo), "Ya existe un alquiler con ese código de ticket.");
+                }
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
+                    alquiler.Codigo = generarAutomatico
+                        ? $"TMP-{Guid.NewGuid():N}"[..20]
+                        : codigoManual!;
+
                     _context.Add(alquiler);
                     await _context.SaveChangesAsync();
-                    TempData["Success"] = "Alquiler registrado. Ahora puedes agregar los vestidos y pagos.";
+
+                    if (generarAutomatico)
+                    {
+                        alquiler.Codigo = CodigoTicketHelper.FormatearCodigoTicket(alquiler.IdAlquiler);
+                        await _context.SaveChangesAsync();
+                    }
+
+                    TempData["Success"] = $"Alquiler {alquiler.Codigo} registrado. Ahora puedes agregar los vestidos y pagos.";
                     return RedirectToAction(nameof(Details), new { id = alquiler.IdAlquiler });
                 }
                 catch (Exception ex)
@@ -255,11 +358,22 @@ namespace TiendaVestidos.Controllers
         // POST: Alquiler/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdAlquiler,IdCliente,IdEmpleado,FechaRegistro,Estado,Observaciones")] Alquiler alquiler)
+        public async Task<IActionResult> Edit(int id, [Bind("IdAlquiler,Codigo,IdCliente,IdEmpleado,FechaRegistro,Estado,Observaciones")] Alquiler alquiler)
         {
             if (id != alquiler.IdAlquiler)
             {
                 return NotFound();
+            }
+
+            alquiler.Codigo = string.IsNullOrWhiteSpace(alquiler.Codigo)
+                ? CodigoTicketHelper.FormatearCodigoTicket(alquiler.IdAlquiler)
+                : alquiler.Codigo.Trim().ToUpperInvariant();
+
+            var duplicado = await _context.Alquiler
+                .AnyAsync(a => a.IdAlquiler != id && a.Codigo.ToLower() == alquiler.Codigo.ToLower());
+            if (duplicado)
+            {
+                ModelState.AddModelError(nameof(alquiler.Codigo), "Ya existe otro alquiler con ese código de ticket.");
             }
 
             if (ModelState.IsValid)

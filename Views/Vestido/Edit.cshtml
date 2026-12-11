@@ -1,7 +1,7 @@
 @model TiendaVestidos.Models.Vestido
 @{
     ViewData["Title"] = "Editar Vestido";
-    var fotoUrl = ViewData["FotoUrl"] as string;
+    var fotoRuta = ViewData["FotoRuta"] as string;
 }
 
 <div class="page-header">
@@ -19,16 +19,16 @@
             <input type="file" id="fotoInput" name="foto" accept="image/*" />
             <p style="margin:0; font-weight:600;">Arrastra y suelta una nueva foto aquí, o haz clic para cambiarla</p>
             <small style="color:var(--secondary-color);">JPG, PNG, WEBP, GIF (máx. 5 MB)</small>
-            @if (!string.IsNullOrEmpty(fotoUrl))
+            @if (!string.IsNullOrEmpty(fotoRuta))
             {
-                <img id="fotoPreview" src="@fotoUrl" class="dropzone-preview" alt="Foto actual" />
+                <img id="fotoPreview" src="@fotoRuta" class="dropzone-preview" alt="Foto actual" />
             }
             else
             {
                 <img id="fotoPreview" class="dropzone-preview" style="display:none;" alt="Vista previa" />
             }
         </div>
-        @if (!string.IsNullOrEmpty(fotoUrl))
+        @if (!string.IsNullOrEmpty(fotoRuta))
         {
             <label style="display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-weight:600;">
                 <input type="checkbox" name="eliminarFoto" value="true" />

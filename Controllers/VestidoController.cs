@@ -9,10 +9,31 @@ namespace TiendaVestidos.Controllers
     public class VestidoController : Controller
     {
         private readonly TiendaVestidosContext _context;
+        private readonly IVestidoStorageService _storage;
 
-        public VestidoController(TiendaVestidosContext context)
+        public VestidoController(TiendaVestidosContext context, IVestidoStorageService storage)
         {
             _context = context;
+            _storage = storage;
+        }
+
+        // GET: Vestido/Archivo?nombre=1.webp
+        [HttpGet]
+        public async Task<IActionResult> Archivo(string? nombre)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+            {
+                return NotFound();
+            }
+
+            var archivo = await _storage.DescargarArchivoAsync(nombre);
+            if (archivo == null)
+            {
+                return NotFound();
+            }
+
+            Response.Headers.CacheControl = "public, max-age=3600";
+            return File(archivo.Value.Bytes, archivo.Value.ContentType);
         }
 
         // GET: Vestido
@@ -46,10 +67,11 @@ namespace TiendaVestidos.Controllers
                 query = query.Where(v => v.Estado == estado);
 
             var vestidos = await query.OrderBy(v => v.Codigo).ToListAsync();
+            var objetosBucket = await _storage.ListarObjetosAsync();
 
             var fotos = vestidos.ToDictionary(
                 v => v.IdVestido,
-                v => string.IsNullOrWhiteSpace(v.FotoUrl) ? null : v.FotoUrl);
+                v => _storage.ObtenerRutaImagen(_storage.ResolverNombreObjeto(v, objetosBucket)));
 
             ViewData["Fotos"] = fotos;
             ViewData["Buscar"] = buscar;
@@ -76,6 +98,9 @@ namespace TiendaVestidos.Controllers
                 return NotFound();
             }
 
+            var objetosBucket = await _storage.ListarObjetosAsync();
+            var fotoRuta = _storage.ObtenerRutaImagen(_storage.ResolverNombreObjeto(vestido, objetosBucket));
+
             return Json(new
             {
                 vestido.IdVestido,
@@ -87,7 +112,7 @@ namespace TiendaVestidos.Controllers
                 Categoria = vestido.Categoria?.Nombre,
                 Talla = vestido.Talla?.Nombre,
                 Color = vestido.Color?.Nombre,
-                FotoUrl = string.IsNullOrWhiteSpace(vestido.FotoUrl) ? null : vestido.FotoUrl
+                FotoRuta = fotoRuta
             });
         }
 
@@ -109,7 +134,10 @@ namespace TiendaVestidos.Controllers
                 return NotFound();
             }
 
-            ViewData["FotoUrl"] = string.IsNullOrWhiteSpace(vestido.FotoUrl) ? null : vestido.FotoUrl;
+            var objetosBucket = await _storage.ListarObjetosAsync();
+            var objeto = _storage.ResolverNombreObjeto(vestido, objetosBucket);
+            ViewData["FotoRuta"] = _storage.ObtenerRutaImagen(objeto);
+
             ViewData["HistorialAlquileres"] = await _context.DetalleAlquiler
                 .Include(d => d.Alquiler)
                 .ThenInclude(a => a!.Cliente)
@@ -149,7 +177,7 @@ namespace TiendaVestidos.Controllers
             [Bind("IdVestido,Codigo,Nombre,Descripcion,IdCategoria,IdTalla,IdColor,PrecioCompra,PrecioAlquiler,Garantia,FechaAdquisicion,Estado")] Vestido vestido,
             IFormFile? foto)
         {
-            var (fotoOk, fotoError) = VestidoFotoHelper.ValidarFoto(foto);
+            var (fotoOk, fotoError) = _storage.ValidarArchivo(foto);
             if (!fotoOk && fotoError != null)
             {
                 ModelState.AddModelError(string.Empty, fotoError);
@@ -169,15 +197,15 @@ namespace TiendaVestidos.Controllers
 
                     if (foto != null && foto.Length > 0)
                     {
-                        var fotoUrl = await VestidoFotoHelper.GuardarFotoAsync(vestido.IdVestido, foto);
-                        if (fotoUrl != null)
+                        var subida = await _storage.SubirFotoAsync(vestido.IdVestido, foto);
+                        if (subida.Ok && !string.IsNullOrWhiteSpace(subida.NombreObjeto))
                         {
-                            vestido.FotoUrl = fotoUrl;
+                            vestido.FotoStorage = subida.NombreObjeto;
                             await _context.SaveChangesAsync();
                         }
                         else
                         {
-                            TempData["Warning"] = "Vestido registrado, pero no se pudo subir la foto a Supabase Storage.";
+                            TempData["Warning"] = subida.Error ?? "Vestido registrado, pero no se pudo guardar la fotografía.";
                         }
                     }
 
@@ -189,6 +217,7 @@ namespace TiendaVestidos.Controllers
                     ModelState.AddModelError(string.Empty, DbErrorHelper.ObtenerMensajeAmigable(ex));
                 }
             }
+
             CargarCombos(vestido);
             return View(vestido);
         }
@@ -210,7 +239,10 @@ namespace TiendaVestidos.Controllers
             {
                 return NotFound();
             }
-            ViewData["FotoUrl"] = string.IsNullOrWhiteSpace(vestido.FotoUrl) ? null : vestido.FotoUrl;
+
+            var objetosBucket = await _storage.ListarObjetosAsync();
+            var objetoActual = _storage.ResolverNombreObjeto(vestido, objetosBucket);
+            ViewData["FotoRuta"] = _storage.ObtenerRutaImagen(objetoActual);
             CargarCombos(vestido);
             return View(vestido);
         }
@@ -229,7 +261,7 @@ namespace TiendaVestidos.Controllers
                 return NotFound();
             }
 
-            var (fotoOk, fotoError) = VestidoFotoHelper.ValidarFoto(foto);
+            var (fotoOk, fotoError) = _storage.ValidarArchivo(foto);
             if (!fotoOk && fotoError != null)
             {
                 ModelState.AddModelError(string.Empty, fotoError);
@@ -240,41 +272,49 @@ namespace TiendaVestidos.Controllers
                 ModelState.AddModelError(nameof(vestido.PrecioAlquiler), "El precio de alquiler debe ser mayor a 0.");
             }
 
-            var fotoUrlActual = await _context.Vestido
+            var fotoActual = await _context.Vestido
                 .Where(v => v.IdVestido == id)
-                .Select(v => v.FotoUrl)
+                .Select(v => v.FotoStorage)
                 .FirstOrDefaultAsync();
+            fotoActual = _storage.NormalizarNombreObjeto(fotoActual);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    vestido.FotoUrl = fotoUrlActual;
+                    vestido.FotoStorage = fotoActual;
 
                     if (eliminarFoto)
                     {
-                        await VestidoFotoHelper.EliminarFotoAsync(vestido.FotoUrl);
-                        vestido.FotoUrl = null;
+                        if (!string.IsNullOrWhiteSpace(fotoActual))
+                        {
+                            var otroUso = await _context.Vestido.AnyAsync(v => v.IdVestido != id && v.FotoStorage == fotoActual);
+                            if (!otroUso)
+                            {
+                                await _storage.EliminarFotoAsync(fotoActual);
+                            }
+                        }
+                        vestido.FotoStorage = null;
                     }
 
                     if (foto != null && foto.Length > 0)
                     {
-                        var nuevaUrl = await VestidoFotoHelper.GuardarFotoAsync(vestido.IdVestido, foto);
-                        if (nuevaUrl != null)
+                        var subida = await _storage.SubirFotoAsync(vestido.IdVestido, foto);
+                        if (subida.Ok && !string.IsNullOrWhiteSpace(subida.NombreObjeto))
                         {
-                            // Si antes tenía otra extensión en el bucket, eliminar el objeto anterior
-                            var objAnterior = VestidoFotoHelper.ObtenerNombreObjetoDesdeUrl(vestido.FotoUrl);
-                            var objNuevo = VestidoFotoHelper.ObtenerNombreObjetoDesdeUrl(nuevaUrl);
-                            if (!string.IsNullOrEmpty(objAnterior) && !string.Equals(objAnterior, objNuevo, StringComparison.OrdinalIgnoreCase))
+                            if (!string.IsNullOrEmpty(fotoActual) && !string.Equals(fotoActual, subida.NombreObjeto, StringComparison.OrdinalIgnoreCase))
                             {
-                                await VestidoFotoHelper.EliminarFotoAsync(vestido.FotoUrl);
+                                var otroUso = await _context.Vestido.AnyAsync(v => v.IdVestido != id && v.FotoStorage == fotoActual);
+                                if (!otroUso)
+                                {
+                                    await _storage.EliminarFotoAsync(fotoActual);
+                                }
                             }
-
-                            vestido.FotoUrl = nuevaUrl;
+                            vestido.FotoStorage = subida.NombreObjeto;
                         }
                         else
                         {
-                            TempData["Warning"] = "Vestido actualizado, pero no se pudo subir la nueva foto a Supabase Storage.";
+                            TempData["Warning"] = subida.Error ?? "Vestido actualizado, pero no se pudo guardar la nueva fotografía.";
                         }
                     }
 
@@ -293,7 +333,8 @@ namespace TiendaVestidos.Controllers
                     ModelState.AddModelError(string.Empty, DbErrorHelper.ObtenerMensajeAmigable(ex));
                 }
             }
-            ViewData["FotoUrl"] = string.IsNullOrWhiteSpace(fotoUrlActual) ? null : fotoUrlActual;
+
+            ViewData["FotoRuta"] = _storage.ObtenerRutaImagen(fotoActual);
             CargarCombos(vestido);
             return View(vestido);
         }
@@ -316,7 +357,9 @@ namespace TiendaVestidos.Controllers
                 return NotFound();
             }
 
-            ViewData["FotoUrl"] = string.IsNullOrWhiteSpace(vestido.FotoUrl) ? null : vestido.FotoUrl;
+            var objetosBucket = await _storage.ListarObjetosAsync();
+            var objeto = _storage.ResolverNombreObjeto(vestido, objetosBucket);
+            ViewData["FotoRuta"] = _storage.ObtenerRutaImagen(objeto);
             return View(vestido);
         }
 
@@ -330,10 +373,19 @@ namespace TiendaVestidos.Controllers
             {
                 try
                 {
-                    var fotoUrl = vestido.FotoUrl;
+                    var fotoStorage = _storage.NormalizarNombreObjeto(vestido.FotoStorage);
                     _context.Vestido.Remove(vestido);
                     await _context.SaveChangesAsync();
-                    await VestidoFotoHelper.EliminarFotoAsync(fotoUrl);
+
+                    if (!string.IsNullOrWhiteSpace(fotoStorage))
+                    {
+                        var otroUso = await _context.Vestido.AnyAsync(v => v.FotoStorage == fotoStorage);
+                        if (!otroUso)
+                        {
+                            await _storage.EliminarFotoAsync(fotoStorage);
+                        }
+                    }
+
                     TempData["Success"] = "Vestido eliminado correctamente.";
                 }
                 catch (Exception ex)

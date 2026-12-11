@@ -19,7 +19,7 @@ namespace TiendaVestidos.Models.ViewModels
         public int IdVestido { get; set; }
         public string Codigo { get; set; } = string.Empty;
         public string Nombre { get; set; } = string.Empty;
-        public string? FotoUrl { get; set; }
+        public string? FotoStorage { get; set; }
         public int VecesAlquilado { get; set; }
         public decimal IngresoGenerado { get; set; }
     }

@@ -58,7 +58,7 @@ else
     <div class="vestidos-grid">
         @foreach (var item in Model)
         {
-            var fotoUrl = fotos.TryGetValue(item.IdVestido, out var url) ? url : null;
+            var fotoRuta = fotos.TryGetValue(item.IdVestido, out var ruta) ? ruta : null;
             var badgeClass = item.Estado switch
             {
                 "OPERATIVO" => "badge-operativo",
@@ -66,9 +66,9 @@ else
                 _ => "badge-baja"
             };
             <article class="vestido-card">
-                @if (!string.IsNullOrEmpty(fotoUrl))
+                @if (!string.IsNullOrEmpty(fotoRuta))
                 {
-                    <img src="@fotoUrl" alt="Foto de @item.Nombre" class="vestido-card-img" />
+                    <img src="@fotoRuta" alt="Foto de @item.Nombre" class="vestido-card-img" />
                 }
                 else
                 {

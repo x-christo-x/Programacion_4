@@ -91,7 +91,7 @@
     </div>
 
     <div class="toolbar-actions" style="margin-top:14px;">
-        <input type="submit" value="Guardar Detalle" class="btn btn-primary" />
+        <input type="submit" value="Agregar y Generar Ticket" class="btn btn-primary" />
         <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
     </div>
 </form>
@@ -154,8 +154,8 @@
                     tarifaLbl.textContent = "Bs " + tarifaDiaria.toFixed(2);
                     garantiaInput.value = (Number(data.garantia) || 0).toFixed(2);
 
-                    if (data.fotoUrl) {
-                        foto.src = data.fotoUrl;
+                    if (data.fotoRuta) {
+                        foto.src = data.fotoRuta;
                         foto.style.display = "block";
                     } else {
                         foto.style.display = "none";

@@ -1,0 +1,163 @@
+@model TiendaVestidos.Models.ViewModels.AlquilerDetalleCompletoViewModel
+@{
+    ViewData["Title"] = $"Comprobante {Model.Alquiler.Codigo}";
+    var alq = Model.Alquiler;
+    var fin = Model.Finanzas;
+}
+
+<div class="page-header no-print">
+    <div>
+        <h2 style="margin-bottom:4px;">Comprobante de Alquiler para el Cliente</h2>
+        <small style="color:var(--secondary-color);">Ticket <strong>@alq.Codigo</strong> listo para imprimir o entregar.</small>
+    </div>
+    <div class="toolbar-actions">
+        <button type="button" onclick="window.print()" class="btn btn-primary">Imprimir Comprobante</button>
+        <a asp-controller="DetalleAlquiler" asp-action="Create" asp-route-idAlquiler="@alq.IdAlquiler" asp-route-volverAlquiler="true" class="btn btn-secondary">+ Agregar otro vestido</a>
+        <a asp-action="Details" asp-route-id="@alq.IdAlquiler" class="btn btn-secondary">Volver a Gestión</a>
+        <a asp-action="Index" class="btn btn-secondary">Lista de Alquileres</a>
+    </div>
+</div>
+
+<article class="ticket-sheet">
+    <header class="ticket-sheet-header">
+        <div>
+            <div class="ticket-brand">TiendaVestidos</div>
+            <p class="ticket-subtitle">Comprobante Oficial de Alquiler de Vestidos</p>
+            <div class="ticket-meta-list">
+                <div><strong>Identificador:</strong> <span class="ticket-badge">@alq.Codigo</span></div>
+                <div><strong>Nro. Interno:</strong> #@alq.IdAlquiler</div>
+                <div><strong>Fecha Registro:</strong> @alq.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</div>
+                <div><strong>Estado:</strong> @alq.Estado</div>
+            </div>
+        </div>
+        <div class="ticket-qr-block">
+            @Html.Raw(Model.CodigoQrSvg)
+            <small>Escanear QR</small>
+        </div>
+    </header>
+
+    <section class="ticket-client-grid">
+        <div class="ticket-info-box">
+            <h5>Datos del Cliente</h5>
+            <p><strong>Nombre:</strong> @(alq.Cliente != null ? $"{alq.Cliente.Nombres} {alq.Cliente.Apellidos}" : "—")</p>
+            <p><strong>CI:</strong> @(alq.Cliente?.Ci ?? "—")</p>
+            <p><strong>Teléfono:</strong> @(string.IsNullOrWhiteSpace(alq.Cliente?.Telefono) ? "—" : alq.Cliente.Telefono)</p>
+        </div>
+        <div class="ticket-info-box">
+            <h5>Atención y Detalles</h5>
+            <p><strong>Atendido por:</strong> @(alq.Empleado != null ? $"{alq.Empleado.Nombres} {alq.Empleado.Apellidos}" : "—")</p>
+            <p><strong>Observaciones:</strong> @(string.IsNullOrWhiteSpace(alq.Observaciones) ? "Ninguna" : alq.Observaciones)</p>
+        </div>
+    </section>
+
+    <section style="margin-top:16px;">
+        <h4 style="margin-bottom:8px;">Detalle de Vestidos Alquilados</h4>
+        @if (!Model.Detalles.Any())
+        {
+            <p style="color:var(--secondary-color);">Sin vestidos registrados en este alquiler.</p>
+        }
+        else
+        {
+            <table class="table-custom ticket-table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Vestido</th>
+                        <th>Talla / Color</th>
+                        <th>Periodo</th>
+                        <th>Días</th>
+                        <th>Precio</th>
+                        <th>Desc.</th>
+                        <th>Subtotal</th>
+                        <th>Garantía</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var det in Model.Detalles.Where(d => d.Estado != "CANCELADO"))
+                    {
+                        var dias = Math.Max(1, det.FechaFin.DayNumber - det.FechaInicio.DayNumber + 1);
+                        <tr>
+                            <td><strong>@(det.Vestido?.Codigo ?? "—")</strong></td>
+                            <td>@(det.Vestido?.Nombre ?? "—")</td>
+                            <td>@(det.Vestido?.Talla?.Nombre ?? "—") · @(det.Vestido?.Color?.Nombre ?? "—")</td>
+                            <td>@det.FechaInicio.ToString("dd/MM/yyyy") - @det.FechaFin.ToString("dd/MM/yyyy")</td>
+                            <td>@dias</td>
+                            <td>Bs @det.PrecioAlquiler.ToString("N2")</td>
+                            <td>Bs @det.Descuento.ToString("N2")</td>
+                            <td><strong>Bs @det.Subtotal.ToString("N2")</strong></td>
+                            <td>Bs @det.Garantia.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <section class="ticket-totals-grid">
+        <div class="ticket-payments-box">
+            <h5 style="margin-bottom:8px;">Pagos Registrados</h5>
+            @if (!Model.Pagos.Any())
+            {
+                <p style="color:var(--secondary-color); margin:0; font-size:0.88rem;">Aún no se registran pagos.</p>
+            }
+            else
+            {
+                <ul class="ticket-payments-list">
+                    @foreach (var p in Model.Pagos)
+                    {
+                        <li>
+                            <span>@p.FechaPago.ToString("dd/MM/yy HH:mm") · @p.Concepto (@p.MetodoPago)</span>
+                            <strong>Bs @p.Monto.ToString("N2")</strong>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+        <div class="ticket-summary-box">
+            <div class="ticket-summary-row">
+                <span>Subtotal Alquiler:</span>
+                <strong>Bs @fin.TotalAlquiler.ToString("N2")</strong>
+            </div>
+            <div class="ticket-summary-row">
+                <span>Garantía Requerida:</span>
+                <strong>Bs @fin.TotalGarantia.ToString("N2")</strong>
+            </div>
+            @if (fin.TotalMultas > 0)
+            {
+                <div class="ticket-summary-row">
+                    <span>Multas:</span>
+                    <strong>Bs @fin.TotalMultas.ToString("N2")</strong>
+                </div>
+            }
+            <div class="ticket-summary-row ticket-summary-total">
+                <span>Total a Cobrar:</span>
+                <strong>Bs @fin.TotalACobrar.ToString("N2")</strong>
+            </div>
+            <div class="ticket-summary-row">
+                <span>Total Pagado:</span>
+                <strong>Bs @fin.TotalPagado.ToString("N2")</strong>
+            </div>
+            <div class="ticket-summary-row">
+                <span>Saldo Pendiente:</span>
+                <strong style="color:@(fin.SaldoPendiente > 0 ? "var(--accent-color)" : "var(--success-color)");">Bs @fin.SaldoPendiente.ToString("N2")</strong>
+            </div>
+            <div class="ticket-summary-row">
+                <span>Garantía a Devolver:</span>
+                <strong>Bs @fin.GarantiaDisponibleParaDevolver.ToString("N2")</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer class="ticket-sheet-footer">
+        <div class="ticket-barcode-wrap">
+            @Html.Raw(Model.CodigoBarrasSvg)
+        </div>
+        <div class="ticket-terms">
+            <p style="margin:0 0 6px;"><strong>Importante:</strong> Conserve este comprobante para la entrega y devolución de sus prendas. La garantía se devuelve al retornar los vestidos en buen estado y dentro del plazo acordado.</p>
+            <div class="ticket-signature-row">
+                <div>Firma Cliente</div>
+                <div>Firma TiendaVestidos</div>
+            </div>
+        </div>
+    </footer>
+</article>

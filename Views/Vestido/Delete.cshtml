@@ -1,4 +1,7 @@
 @model TiendaVestidos.Models.Vestido
+@{
+    var fotoRuta = ViewData["FotoRuta"] as string;
+}
 
 <h2>Eliminar vestido</h2>
 
@@ -6,6 +9,12 @@
 <div>
     <h4>Vestido</h4>
     <hr />
+    @if (!string.IsNullOrEmpty(fotoRuta))
+    {
+        <div style="margin-bottom:14px;">
+            <img src="@fotoRuta" alt="Foto de @Model.Nombre" style="max-height:160px; border-radius:var(--radius-sm);" />
+        </div>
+    }
     <dl class="row">
         <dt class="col-sm-3">
             @Html.DisplayNameFor(model => model.IdVestido)

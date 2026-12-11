@@ -55,7 +55,7 @@ namespace TiendaVestidos.Controllers
                 .Select(a => new
                 {
                     a.IdAlquiler,
-                    Descripcion = "#" + a.IdAlquiler + " - "
+                    Descripcion = a.Codigo + " (#" + a.IdAlquiler + ") - "
                                   + (a.Cliente != null ? a.Cliente.Nombres + " " + a.Cliente.Apellidos : "Sin cliente")
                                   + " (" + a.FechaRegistro.ToString("dd/MM/yyyy") + " - " + a.Estado + ")"
                 })
@@ -149,13 +149,18 @@ namespace TiendaVestidos.Controllers
                 try
                 {
                     _context.Add(detalleAlquiler);
-                    await _context.SaveChangesAsync();
-                    TempData["Success"] = "Detalle de alquiler registrado correctamente.";
-                    if (volverAlquiler)
+
+                    var alquiler = await _context.Alquiler.FindAsync(detalleAlquiler.IdAlquiler);
+                    if (alquiler != null && string.IsNullOrWhiteSpace(alquiler.Codigo))
                     {
-                        return RedirectToAction("Details", "Alquiler", new { id = detalleAlquiler.IdAlquiler });
+                        alquiler.Codigo = CodigoTicketHelper.FormatearCodigoTicket(alquiler.IdAlquiler);
                     }
-                    return RedirectToAction(nameof(Index));
+
+                    await _context.SaveChangesAsync();
+
+                    var codigoTicket = alquiler?.Codigo ?? CodigoTicketHelper.FormatearCodigoTicket(detalleAlquiler.IdAlquiler);
+                    TempData["Success"] = $"Vestido agregado al alquiler {codigoTicket}. Ticket generado.";
+                    return RedirectToAction("Ticket", "Alquiler", new { id = detalleAlquiler.IdAlquiler });
                 }
                 catch (Exception ex)
                 {

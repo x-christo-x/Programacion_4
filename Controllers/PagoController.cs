@@ -23,7 +23,7 @@ namespace TiendaVestidos.Controllers
                 .Select(a => new
                 {
                     a.IdAlquiler,
-                    Descripcion = "#" + a.IdAlquiler + " - "
+                    Descripcion = a.Codigo + " (#" + a.IdAlquiler + ") - "
                                   + (a.Cliente != null ? a.Cliente.Nombres + " " + a.Cliente.Apellidos : "Sin cliente")
                                   + " (" + a.FechaRegistro.ToString("dd/MM/yyyy") + " - " + a.Estado + ")"
                 })

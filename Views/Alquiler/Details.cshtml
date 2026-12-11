@@ -1,6 +1,6 @@
 @model TiendaVestidos.Models.ViewModels.AlquilerDetalleCompletoViewModel
 @{
-    ViewData["Title"] = $"Alquiler #{Model.Alquiler.IdAlquiler}";
+    ViewData["Title"] = $"Alquiler {Model.Alquiler.Codigo}";
     var alq = Model.Alquiler;
     var fin = Model.Finanzas;
     var badgeClass = alq.Estado switch
@@ -15,16 +15,21 @@
 
 <div class="page-header">
     <div>
-        <h2 style="margin-bottom:4px;">Alquiler #@alq.IdAlquiler <span class="badge-status @badgeClass">@alq.Estado</span></h2>
+        <h2 style="margin-bottom:4px;">
+            Alquiler <span class="ticket-badge">@alq.Codigo</span>
+            <small style="color:var(--secondary-color); font-size:0.95rem;">(#@alq.IdAlquiler)</small>
+            <span class="badge-status @badgeClass">@alq.Estado</span>
+        </h2>
         <small style="color:var(--secondary-color);">Registrado el @alq.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</small>
     </div>
     <div class="toolbar-actions no-print">
+        <a asp-action="Ticket" asp-route-id="@alq.IdAlquiler" class="btn btn-primary">Comprobante / Ticket QR</a>
         @if (alq.Estado == "RESERVADO")
         {
             <form asp-action="CambiarEstado" method="post" style="display:inline;">
                 <input type="hidden" name="id" value="@alq.IdAlquiler" />
                 <input type="hidden" name="nuevoEstado" value="ENTREGADO" />
-                <button type="submit" class="btn btn-primary">Marcar Entregado</button>
+                <button type="submit" class="btn btn-success">Marcar Entregado</button>
             </form>
         }
         @if (alq.Estado != "FINALIZADO" && alq.Estado != "CANCELADO")
@@ -63,23 +68,39 @@
     </div>
 </div>
 
-<div class="section-card">
-    <div class="summary-grid">
-        <div class="summary-item">
-            <span>Cliente</span>
-            <strong>@(alq.Cliente != null ? $"{alq.Cliente.Nombres} {alq.Cliente.Apellidos} (CI: {alq.Cliente.Ci})" : "—")</strong>
+<div class="section-card ticket-codes-card">
+    <div class="ticket-codes-info">
+        <h4 style="margin:0 0 6px;">Identificador de Alquiler: <span class="ticket-badge">@alq.Codigo</span></h4>
+        <p style="margin:0 0 12px; color:var(--secondary-color); font-size:0.9rem;">
+            Escanea el código QR o de barras para ubicar este alquiler al instante, o imprime el comprobante para entregar al cliente.
+        </p>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span>Cliente</span>
+                <strong>@(alq.Cliente != null ? $"{alq.Cliente.Nombres} {alq.Cliente.Apellidos} (CI: {alq.Cliente.Ci})" : "—")</strong>
+            </div>
+            <div class="summary-item">
+                <span>Atendido por</span>
+                <strong>@(alq.Empleado != null ? $"{alq.Empleado.Nombres} {alq.Empleado.Apellidos}" : "—")</strong>
+            </div>
+            <div class="summary-item">
+                <span>Garantía disponible a devolver</span>
+                <strong>Bs @fin.GarantiaDisponibleParaDevolver.ToString("N2")</strong>
+            </div>
+            <div class="summary-item">
+                <span>Observaciones</span>
+                <strong>@(string.IsNullOrWhiteSpace(alq.Observaciones) ? "Ninguna" : alq.Observaciones)</strong>
+            </div>
         </div>
-        <div class="summary-item">
-            <span>Atendido por</span>
-            <strong>@(alq.Empleado != null ? $"{alq.Empleado.Nombres} {alq.Empleado.Apellidos}" : "—")</strong>
+    </div>
+    <div class="ticket-codes-visual">
+        <div class="code-box">
+            <small>Código QR</small>
+            @Html.Raw(Model.CodigoQrSvg)
         </div>
-        <div class="summary-item">
-            <span>Garantía disponible a devolver</span>
-            <strong>Bs @fin.GarantiaDisponibleParaDevolver.ToString("N2")</strong>
-        </div>
-        <div class="summary-item">
-            <span>Observaciones</span>
-            <strong>@(string.IsNullOrWhiteSpace(alq.Observaciones) ? "Ninguna" : alq.Observaciones)</strong>
+        <div class="code-box code-box-barcode">
+            <small>Código de Barras</small>
+            @Html.Raw(Model.CodigoBarrasSvg)
         </div>
     </div>
 </div>
@@ -114,13 +135,13 @@
             <tbody>
                 @foreach (var det in Model.Detalles)
                 {
-                    var fotoUrl = Model.FotosPorVestido.TryGetValue(det.IdVestido, out var url) ? url : null;
+                    var fotoRuta = Model.FotosPorVestido.TryGetValue(det.IdVestido, out var url) ? url : null;
                     var dias = Math.Max(1, det.FechaFin.DayNumber - det.FechaInicio.DayNumber + 1);
                     <tr>
                         <td>
-                            @if (!string.IsNullOrEmpty(fotoUrl))
+                            @if (!string.IsNullOrEmpty(fotoRuta))
                             {
-                                <img src="@fotoUrl" alt="Vestido" class="thumb-sm" />
+                                <img src="@fotoRuta" alt="Vestido" class="thumb-sm" />
                             }
                             else
                             {

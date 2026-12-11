@@ -98,7 +98,7 @@ namespace TiendaVestidos.Controllers
                 .Select(d => new
                 {
                     d.IdDetalle,
-                    Descripcion = "#" + d.IdAlquiler + " | "
+                    Descripcion = (d.Alquiler != null ? d.Alquiler.Codigo : "#" + d.IdAlquiler) + " | "
                                   + (d.Alquiler != null && d.Alquiler.Cliente != null ? d.Alquiler.Cliente.Nombres + " " + d.Alquiler.Cliente.Apellidos + " - " : "")
                                   + (d.Vestido != null ? d.Vestido.Codigo + " " + d.Vestido.Nombre : "Vestido")
                                   + " (" + d.FechaInicio.ToString("dd/MM/yyyy") + " - " + d.FechaFin.ToString("dd/MM/yyyy") + ")"

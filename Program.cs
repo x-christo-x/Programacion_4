@@ -8,6 +8,9 @@ AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 // Add services to the container.
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
+builder.Services.AddMemoryCache();
+builder.Services.Configure<SupabaseConfig>(builder.Configuration.GetSection("Supabase"));
+builder.Services.AddSingleton<IVestidoStorageService, VestidoStorageService>();
 
 // Add DbContext with PostgreSQL configuration
 builder.Services.AddDbContext<TiendaVestidosContext>(options =>
@@ -25,10 +28,6 @@ builder.Services.AddDbContext<TiendaVestidosContext>(options =>
 });
 
 var app = builder.Build();
-
-// Configurar cliente de Supasta Storage
-var supabaseConfig = builder.Configuration.GetSection("Supabase");
-VestidoFotoHelper.Configure(supabaseConfig["Url"]!, supabaseConfig["AnonKey"]!);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

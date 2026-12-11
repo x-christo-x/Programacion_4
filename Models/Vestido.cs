@@ -1,6 +1,5 @@
 using System;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace TiendaVestidos.Models
 {
@@ -35,9 +34,10 @@ namespace TiendaVestidos.Models
         public int IdTalla { get; set; }
         public int IdColor { get; set; }
 
-        // URL pública de la foto en Supabase Storage
-        [StringLength(500)]
-        public string? FotoUrl { get; set; }
+        // Nombre del objeto/archivo dentro del bucket de Supabase Storage ("vestidos"), nunca una URL completa
+        [StringLength(255)]
+        [Display(Name = "Archivo en Storage")]
+        public string? FotoStorage { get; set; }
 
         public virtual Categoria? Categoria { get; set; }
         public virtual Talla? Talla { get; set; }
