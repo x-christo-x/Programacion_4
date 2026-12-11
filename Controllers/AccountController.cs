@@ -1,32 +1,45 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using TiendaVestidos.Models;
 
 namespace TiendaVestidos.Controllers
 {
     public class AccountController : Controller
     {
-        // Credenciales hardcodeadas
-        private const string DefaultPassword = "Glamour1234";
-        
-        // Users configuration (simulated - using existing IDs)
-        // Empleado: any empleado with password Glamour1234
-        // Cliente: any cliente with password Glamour1234
-        // Admin: special admin user with password Glamour1234
+        private const string FallbackStaticPassword = "Glamour1234";
+        private readonly TiendaVestidosContext _context;
+        private readonly IConfiguration _configuration;
 
-        [HttpGet]
-        public IActionResult Login(string returnUrl = "/")
+        public AccountController(TiendaVestidosContext context, IConfiguration configuration)
         {
-            ViewData["ReturnUrl"] = returnUrl;
-            return View();
+            _context = context;
+            _configuration = configuration;
         }
 
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult Login(string? returnUrl = null)
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToLocal(returnUrl);
+            }
+
+            ViewData["ReturnUrl"] = returnUrl;
+            return View(new LoginViewModel());
+        }
+
+        [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model, string returnUrl = "/")
+        public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
 
@@ -35,90 +48,130 @@ namespace TiendaVestidos.Controllers
                 return View(model);
             }
 
-            // Validate credentials
-            bool isValid = false;
-            string userRole = "";
-            string userId = "";
-            string userName = "";
-
-            // Check if admin login
-            if (model.Username == "Admin" && model.Password == DefaultPassword)
+            var expectedPassword = _configuration["Auth:StaticPassword"];
+            if (string.IsNullOrWhiteSpace(expectedPassword))
             {
-                isValid = true;
+                expectedPassword = FallbackStaticPassword;
+            }
+
+            if (!SecureEquals(model.Password, expectedPassword))
+            {
+                ModelState.AddModelError(string.Empty, "Nombre de usuario o contraseña incorrectos.");
+                return View(model);
+            }
+
+            var username = model.Username.Trim();
+            string? userRole = null;
+            string? userId = null;
+            string? userName = null;
+
+            if (string.Equals(username, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
                 userRole = "Admin";
-                userId = "1";
+                userId = "0";
                 userName = "Administrador";
             }
-            // Check empleado login (using IdEmpleado as identifier)
-            else if (model.Password == DefaultPassword && !string.IsNullOrEmpty(model.Username))
+            else
             {
-                // Try to validate as empleado ID
-                int empId;
-                if (int.TryParse(model.Username, out empId))
+                var parsedId = int.TryParse(username, out var idNumerico);
+
+                var empleado = await _context.Empleado
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(e => e.Activo && ((parsedId && e.IdEmpleado == idNumerico) || e.Ci == username));
+
+                if (empleado != null)
                 {
-                    isValid = true;
                     userRole = "Empleado";
-                    userId = model.Username;
-                    userName = $"Empleado {empId}";
+                    userId = empleado.IdEmpleado.ToString();
+                    userName = $"{empleado.Nombres} {empleado.Apellidos}".Trim();
+                }
+                else
+                {
+                    var cliente = await _context.Cliente
+                        .AsNoTracking()
+                        .FirstOrDefaultAsync(c => c.Activo && ((parsedId && c.IdCliente == idNumerico) || c.Ci == username));
+
+                    if (cliente != null)
+                    {
+                        userRole = "Cliente";
+                        userId = cliente.IdCliente.ToString();
+                        userName = $"{cliente.Nombres} {cliente.Apellidos}".Trim();
+                    }
                 }
             }
-            // Check cliente login (using IdCliente as identifier)
-            else if (model.Password == DefaultPassword && !string.IsNullOrEmpty(model.Username))
+
+            if (userRole == null || userId == null || userName == null)
             {
-                int cliId;
-                if (int.TryParse(model.Username, out cliId))
-                {
-                    isValid = true;
-                    userRole = "Cliente";
-                    userId = model.Username;
-                    userName = $"Cliente {cliId}";
-                }
+                ModelState.AddModelError(string.Empty, "Nombre de usuario o contraseña incorrectos.");
+                return View(model);
             }
 
-            if (isValid)
+            var claims = new List<Claim>
             {
-                var claims = new List<Claim>
-                {
-                    new Claim(ClaimTypes.Name, userName),
-                    new Claim(ClaimTypes.NameIdentifier, userId),
-                    new Claim(ClaimTypes.Role, userRole),
-                    new Claim("Password", DefaultPassword) // Store for validation in filter
-                };
+                new Claim(ClaimTypes.Name, userName),
+                new Claim(ClaimTypes.NameIdentifier, userId),
+                new Claim(ClaimTypes.Role, userRole)
+            };
 
-                var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                var authProperties = new AuthenticationProperties
-                {
-                    IsPersistent = model.RememberMe,
-                    ExpiresUtc = DateTimeOffset.UtcNow.AddDays(30)
-                };
+            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var authProperties = new AuthenticationProperties
+            {
+                IsPersistent = model.RememberMe,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddDays(30)
+            };
 
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                new ClaimsPrincipal(claimsIdentity),
+                authProperties);
 
-                return LocalRedirect(string.IsNullOrEmpty(returnUrl) ? "/" : returnUrl);
-            }
-
-            ModelState.AddModelError("", "Nombre de usuario o contraseña incorrectos.");
-            return View(model);
+            return RedirectToLocal(returnUrl);
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction(nameof(Login));
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+
+        private IActionResult RedirectToLocal(string? returnUrl)
+        {
+            if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return LocalRedirect(returnUrl);
+            }
+
+            return RedirectToAction("Index", "Alquiler");
+        }
+
+        private static bool SecureEquals(string? actual, string expected)
+        {
+            if (actual == null) return false;
+            var actualBytes = Encoding.UTF8.GetBytes(actual);
+            var expectedBytes = Encoding.UTF8.GetBytes(expected);
+            return CryptographicOperations.FixedTimeEquals(actualBytes, expectedBytes);
         }
     }
 
     public class LoginViewModel
     {
-        [Required]
+        [Required(ErrorMessage = "El usuario es obligatorio.")]
         [Display(Name = "Usuario")]
-        public string Username { get; set; }
+        public string Username { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "La contraseña es obligatoria.")]
         [DataType(DataType.Password)]
         [Display(Name = "Contraseña")]
-        public string Password { get; set; }
+        public string Password { get; set; } = string.Empty;
 
         [Display(Name = "Recordarme")]
         public bool RememberMe { get; set; }

@@ -13,28 +13,33 @@
                     <h3 class="text-center mb-0">Iniciar Sesión</h3>
                 </div>
                 <div class="card-body">
-                    <form asp-action="Login" method="post">
+                    <form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-error mb-3" role="alert"></div>
                         <div class="mb-3">
                             <label asp-for="Username" class="form-label"></label>
-                            <input asp-for="Username" class="form-control" placeholder="Usuario (ID empleado o cliente)" />
+                            <input asp-for="Username" class="form-control" autocomplete="username" placeholder="Admin, ID o CI de empleado/cliente" />
                             <span asp-validation-for="Username" class="text-danger"></span>
                         </div>
                         <div class="mb-3">
                             <label asp-for="Password" class="form-label"></label>
-                            <input asp-for="Password" class="form-control" type="password" placeholder="Glamour1234" />
+                            <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" placeholder="Ingrese la contraseña" />
                             <span asp-validation-for="Password" class="text-danger"></span>
                         </div>
                         <div class="mb-3 form-check">
-                            <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe" value="true" />
-                            <label class="form-check-label" for="rememberMe">Recordarme</label>
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label"></label>
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
                     </form>
                 </div>
-                <div class="card-footer text-center">
-                    <a asp-action="Index" class="btn-link">Volver al catálogo</a>
+                <div class="card-footer text-center text-muted">
+                    <small>Acceso autorizado para administración, empleados y clientes registrados.</small>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,7 @@ namespace TiendaVestidos.Controllers
         }
 
         // GET: Vestido/Archivo?nombre=1.webp
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Archivo(string? nombre)
         {

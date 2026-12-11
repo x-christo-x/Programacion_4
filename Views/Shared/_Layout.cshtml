@@ -24,73 +24,79 @@
             <div class="navbar-inner">
                 <a class="navbar-brand" asp-area="" asp-controller="Alquiler" asp-action="Index">TiendaVestidos</a>
                 <ul class="navbar-nav" id="navbarNav">
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Alquiler" asp-action="Index"
-                           aria-current="@(currentController == "Alquiler" ? "page" : null)">Alquileres</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Vestido" asp-action="Index"
-                           aria-current="@(currentController == "Vestido" ? "page" : null)">Vestidos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Cliente" asp-action="Index"
-                           aria-current="@(currentController == "Cliente" ? "page" : null)">Clientes</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Devolucion" asp-action="Index"
-                           aria-current="@(currentController == "Devolucion" ? "page" : null)">Devoluciones</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Pago" asp-action="Index"
-                           aria-current="@(currentController == "Pago" ? "page" : null)">Pagos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Mantenimiento" asp-action="Index"
-                           aria-current="@(currentController == "Mantenimiento" ? "page" : null)">Mantenimiento</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="Index"
-                           aria-current="@(currentController == "Reporte" ? "page" : null)">Reportes</a>
-                    </li>
-                    <li class="nav-item nav-dropdown">
-                        <button type="button"
-                                class="nav-link dropdown-trigger @(isGestionActive ? "is-active" : "")"
-                                aria-expanded="false"
-                                aria-controls="gestion-menu">Gestión <span aria-hidden="true">▾</span>
-                        </button>
-                        <ul id="gestion-menu" class="dropdown-list" hidden>
-                            <li>
-                                <a class="dropdown-item" asp-area="" asp-controller="Empleado" asp-action="Index"
-                                   aria-current="@(currentController == "Empleado" ? "page" : null)">Empleados</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-area="" asp-controller="DetalleAlquiler" asp-action="Index"
-                                   aria-current="@(currentController == "DetalleAlquiler" ? "page" : null)">Detalles de Alquiler</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-area="" asp-controller="Categoria" asp-action="Index"
-                                   aria-current="@(currentController == "Categoria" ? "page" : null)">Categorías</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-area="" asp-controller="Talla" asp-action="Index"
-                                   aria-current="@(currentController == "Talla" ? "page" : null)">Tallas</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" asp-area="" asp-controller="Color" asp-action="Index"
-                                   aria-current="@(currentController == "Color" ? "page" : null)">Colores</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        @if (Context?.User?.Identity?.IsAuthenticated == true)
-                        {
-                            <a class="nav-link text-warning" asp-action="Logout" asp-controller="Account">Cerrar sesión</a>
-                        }
-                        else
-                        {
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Alquiler" asp-action="Index"
+                               aria-current="@(currentController == "Alquiler" ? "page" : null)">Alquileres</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Vestido" asp-action="Index"
+                               aria-current="@(currentController == "Vestido" ? "page" : null)">Vestidos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Cliente" asp-action="Index"
+                               aria-current="@(currentController == "Cliente" ? "page" : null)">Clientes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Devolucion" asp-action="Index"
+                               aria-current="@(currentController == "Devolucion" ? "page" : null)">Devoluciones</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Pago" asp-action="Index"
+                               aria-current="@(currentController == "Pago" ? "page" : null)">Pagos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Mantenimiento" asp-action="Index"
+                               aria-current="@(currentController == "Mantenimiento" ? "page" : null)">Mantenimiento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Reporte" asp-action="Index"
+                               aria-current="@(currentController == "Reporte" ? "page" : null)">Reportes</a>
+                        </li>
+                        <li class="nav-item nav-dropdown">
+                            <button type="button"
+                                    class="nav-link dropdown-trigger @(isGestionActive ? "is-active" : "")"
+                                    aria-expanded="false"
+                                    aria-controls="gestion-menu">Gestión <span aria-hidden="true">▾</span>
+                            </button>
+                            <ul id="gestion-menu" class="dropdown-list" hidden>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Empleado" asp-action="Index"
+                                       aria-current="@(currentController == "Empleado" ? "page" : null)">Empleados</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DetalleAlquiler" asp-action="Index"
+                                       aria-current="@(currentController == "DetalleAlquiler" ? "page" : null)">Detalles de Alquiler</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Categoria" asp-action="Index"
+                                       aria-current="@(currentController == "Categoria" ? "page" : null)">Categorías</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Talla" asp-action="Index"
+                                       aria-current="@(currentController == "Talla" ? "page" : null)">Tallas</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Color" asp-action="Index"
+                                       aria-current="@(currentController == "Color" ? "page" : null)">Colores</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-action="Logout" asp-controller="Account" method="post" style="display:inline;">
+                                <button type="submit" class="nav-link text-warning" style="background:none;border:none;cursor:pointer;">
+                                    Cerrar sesión (@User.Identity.Name)
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
                             <a class="nav-link text-warning" asp-action="Login" asp-controller="Account">Iniciar sesión</a>
-                        }
-                    </li>
+                        </li>
+                    }
                 </ul>
             </div>
         </nav>
