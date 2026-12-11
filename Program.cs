@@ -19,7 +19,21 @@ if (!string.IsNullOrWhiteSpace(port))
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddMemoryCache();
-builder.Services.Configure<SupabaseConfig>(builder.Configuration.GetSection("Supabase"));
+// Leer configuración de Supabase desde variables de entorno (Render)
+var supabaseUrl = builder.Configuration["SupabaseUrl"] 
+                  ?? builder.Configuration["Supabase:Url"] 
+                  ?? "https://djtczunhyaxxbyucrfdm.supabase.co";
+
+var supabaseAnonKey = builder.Configuration["SupabaseAnonKey"] 
+                      ?? builder.Configuration["Supabase:AnonKey"] 
+                      ?? "sb_publishable_LH0UKzo8z2_2s-9DS9Mrxg_Pgtojg-P";
+
+builder.Services.Configure<SupabaseConfig>(options =>
+{
+    options.Url = supabaseUrl;
+    options.AnonKey = supabaseAnonKey;
+    options.Bucket = "vestidos";
+});
 builder.Services.AddSingleton<IVestidoStorageService, VestidoStorageService>();
 
 builder.Services.AddDataProtection()
