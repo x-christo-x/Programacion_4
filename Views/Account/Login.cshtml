@@ -5,37 +5,38 @@
     ViewData["Title"] = "Iniciar Sesión";
 }
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="text-center mb-0">Iniciar Sesión</h3>
+<div class="auth-wrapper">
+    <div class="card auth-card animate-fade-in-up">
+        <div class="auth-header">
+            <h2>Iniciar Sesión</h2>
+            <p class="auth-subtitle">Glaomur Atelier · Gestión de Alquileres</p>
+        </div>
+        <div class="card-body">
+            <form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-error" role="alert"></div>
+
+                <div class="form-group">
+                    <label asp-for="Username" class="form-label"></label>
+                    <input asp-for="Username" class="form-control" autocomplete="username" placeholder="Admin, ID o CI de empleado/cliente" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
                 </div>
-                <div class="card-body">
-                    <form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
-                        <div asp-validation-summary="ModelOnly" class="alert alert-error mb-3" role="alert"></div>
-                        <div class="mb-3">
-                            <label asp-for="Username" class="form-label"></label>
-                            <input asp-for="Username" class="form-control" autocomplete="username" placeholder="Admin, ID o CI de empleado/cliente" />
-                            <span asp-validation-for="Username" class="text-danger"></span>
-                        </div>
-                        <div class="mb-3">
-                            <label asp-for="Password" class="form-label"></label>
-                            <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" placeholder="Ingrese la contraseña" />
-                            <span asp-validation-for="Password" class="text-danger"></span>
-                        </div>
-                        <div class="mb-3 form-check">
-                            <input asp-for="RememberMe" class="form-check-input" />
-                            <label asp-for="RememberMe" class="form-check-label"></label>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Iniciar Sesión</button>
-                    </form>
+
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" placeholder="Ingrese la contraseña" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
-                <div class="card-footer text-center text-muted">
-                    <small>Acceso autorizado para administración, empleados y clientes registrados.</small>
-                </div>
-            </div>
+
+                <label class="auth-checkbox" for="RememberMe">
+                    <input asp-for="RememberMe" />
+                    <span>@Html.DisplayNameFor(m => m.RememberMe)</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+            </form>
+        </div>
+        <div class="card-footer">
+            Acceso autorizado para administración, empleados y clientes registrados.
         </div>
     </div>
 </div>
