@@ -1,0 +1,378 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "TiendaVestidos/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "11.0.0",
+          "Microsoft.EntityFrameworkCore.Tools": "11.0.0",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "11.0.0",
+          "Supabase": "8.17.0"
+        },
+        "runtime": {
+          "TiendaVestidos.dll": {}
+        }
+      },
+      "BirdMessenger/4.0.0": {
+        "runtime": {
+          "lib/net10.0/BirdMessenger.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0",
+            "localPath": "BirdMessenger.dll"
+          }
+        }
+      },
+      "Microsoft.Bcl.TimeProvider/8.0.1": {
+        "runtime": {
+          "lib/net8.0/Microsoft.Bcl.TimeProvider.dll": {
+            "assemblyVersion": "8.0.0.1",
+            "fileVersion": "8.0.123.58001",
+            "localPath": "Microsoft.Bcl.TimeProvider.dll"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore/11.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Abstractions": "11.0.0"
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.EntityFrameworkCore.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
+            "localPath": "Microsoft.EntityFrameworkCore.dll"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Abstractions/11.0.0": {
+        "runtime": {
+          "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
+            "localPath": "Microsoft.EntityFrameworkCore.Abstractions.dll"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Relational/11.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "11.0.0"
+        },
+        "runtime": {
+          "lib/net11.0/Microsoft.EntityFrameworkCore.Relational.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
+            "localPath": "Microsoft.EntityFrameworkCore.Relational.dll"
+          }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Tools/11.0.0": {
+        "runtime": {
+          "lib/net10.0/EFCore.Tools.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.53018",
+            "localPath": "EFCore.Tools.dll"
+          }
+        }
+      },
+      "Microsoft.IO.RecyclableMemoryStream/3.0.1": {
+        "runtime": {
+          "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll": {
+            "assemblyVersion": "3.0.1.0",
+            "fileVersion": "3.0.1.0",
+            "localPath": "Microsoft.IO.RecyclableMemoryStream.dll"
+          }
+        }
+      },
+      "MimeMapping/4.0.0": {
+        "runtime": {
+          "lib/netstandard2.0/MimeMapping.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0",
+            "localPath": "MimeMapping.dll"
+          }
+        }
+      },
+      "Npgsql/11.0.0": {
+        "runtime": {
+          "lib/net10.0/Npgsql.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.0.0",
+            "localPath": "Npgsql.dll"
+          }
+        }
+      },
+      "Npgsql.EntityFrameworkCore.PostgreSQL/11.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "11.0.0",
+          "Microsoft.EntityFrameworkCore.Relational": "11.0.0",
+          "Npgsql": "11.0.0"
+        },
+        "runtime": {
+          "lib/net11.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.0.0",
+            "localPath": "Npgsql.EntityFrameworkCore.PostgreSQL.dll"
+          }
+        }
+      },
+      "Supabase/8.17.0": {
+        "dependencies": {
+          "Supabase.Core": "8.17.0",
+          "Supabase.Functions": "8.17.0",
+          "Supabase.Gotrue": "8.17.0",
+          "Supabase.Postgrest": "8.17.0",
+          "Supabase.Realtime": "8.17.0",
+          "Supabase.Storage": "8.17.0"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Supabase.dll": {
+            "assemblyVersion": "8.17.0.0",
+            "fileVersion": "8.17.0.0",
+            "localPath": "Supabase.dll"
+          }
+        }
+      },
+      "Supabase.Core/8.17.0": {
+        "dependencies": {
+          "Microsoft.Bcl.TimeProvider": "8.0.1"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Supabase.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0",
+            "localPath": "Supabase.Core.dll"
+          }
+        }
+      },
+      "Supabase.Functions/8.17.0": {
+        "dependencies": {
+          "Supabase.Core": "8.17.0"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Supabase.Functions.dll": {
+            "assemblyVersion": "8.17.0.0",
+            "fileVersion": "8.17.0.0",
+            "localPath": "Supabase.Functions.dll"
+          }
+        }
+      },
+      "Supabase.Gotrue/8.17.0": {
+        "dependencies": {
+          "Supabase.Core": "8.17.0"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Supabase.Gotrue.dll": {
+            "assemblyVersion": "8.17.0.0",
+            "fileVersion": "8.17.0.0",
+            "localPath": "Supabase.Gotrue.dll"
+          }
+        }
+      },
+      "Supabase.Postgrest/8.17.0": {
+        "dependencies": {
+          "Supabase.Core": "8.17.0"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Supabase.Postgrest.dll": {
+            "assemblyVersion": "8.17.0.0",
+            "fileVersion": "8.17.0.0",
+            "localPath": "Supabase.Postgrest.dll"
+          }
+        }
+      },
+      "Supabase.Realtime/8.17.0": {
+        "dependencies": {
+          "Supabase.Core": "8.17.0",
+          "Supabase.Postgrest": "8.17.0",
+          "Websocket.Client": "5.5.1"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Supabase.Realtime.dll": {
+            "assemblyVersion": "8.17.0.0",
+            "fileVersion": "8.17.0.0",
+            "localPath": "Supabase.Realtime.dll"
+          }
+        }
+      },
+      "Supabase.Storage/8.17.0": {
+        "dependencies": {
+          "BirdMessenger": "4.0.0",
+          "MimeMapping": "4.0.0",
+          "Supabase.Core": "8.17.0"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Supabase.Storage.dll": {
+            "assemblyVersion": "8.17.0.0",
+            "fileVersion": "8.17.0.0",
+            "localPath": "Supabase.Storage.dll"
+          }
+        }
+      },
+      "System.Reactive/6.1.0": {
+        "runtime": {
+          "lib/net6.0/System.Reactive.dll": {
+            "assemblyVersion": "6.1.0.0",
+            "fileVersion": "6.1.0.62682",
+            "localPath": "System.Reactive.dll"
+          }
+        }
+      },
+      "Websocket.Client/5.5.1": {
+        "dependencies": {
+          "Microsoft.IO.RecyclableMemoryStream": "3.0.1",
+          "System.Reactive": "6.1.0"
+        },
+        "runtime": {
+          "lib/net10.0/Websocket.Client.dll": {
+            "assemblyVersion": "5.5.1.0",
+            "fileVersion": "5.5.1.0",
+            "localPath": "Websocket.Client.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TiendaVestidos/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "BirdMessenger/4.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-K92hTkTn8fkZOjoMi0j0ZhxJ/Ey8ra5nSxuwEc3gZJzT8gdRh6JSSUS6CV4+fyNcjdw1M37/nckubzyMvudvJw==",
+      "path": "birdmessenger/4.0.0",
+      "hashPath": "birdmessenger.4.0.0.nupkg.sha512"
+    },
+    "Microsoft.Bcl.TimeProvider/8.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-C7kWHJnMRY7EvJev2S8+yJHZ1y7A4ZlLbA4NE+O23BDIAN5mHeqND1m+SKv1ChRS5YlCDW7yAMUe7lttRsJaAA==",
+      "path": "microsoft.bcl.timeprovider/8.0.1",
+      "hashPath": "microsoft.bcl.timeprovider.8.0.1.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-1zGKYhZMHG9gIfC89cC2QKM6DpNotDglm+UzYEV9dAWyLwJI8kLx+yfjAQVpC83iUzvr9y+1HJ0HZ8cOaosBXA==",
+      "path": "microsoft.entityframeworkcore/11.0.0",
+      "hashPath": "microsoft.entityframeworkcore.11.0.0.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.Abstractions/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-iL0D3Dohk6bNYIHSM3VhvDXrJ+WXs7yMBVv+4L1ozxbsDmohG0T3ogd0mLgWBofu49BHGOgfFKgSGLsOirsjoQ==",
+      "path": "microsoft.entityframeworkcore.abstractions/11.0.0",
+      "hashPath": "microsoft.entityframeworkcore.abstractions.11.0.0.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.Relational/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yGS+J269mYUl8V17rHWaeFDySoUnGdiugIzszlNZr0F2+JirFatQyw2s2He92wyYIuy/Y3Yv3QLdq/HdTSj7cA==",
+      "path": "microsoft.entityframeworkcore.relational/11.0.0",
+      "hashPath": "microsoft.entityframeworkcore.relational.11.0.0.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.Tools/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-mhTDLNxH23ha4OqeoeUNcom0vMRLWGRtYrVN0HXiWmBnPs5tAIFrupabkidKDgesI8fPQbUiD01J51haSWONRA==",
+      "path": "microsoft.entityframeworkcore.tools/11.0.0",
+      "hashPath": "microsoft.entityframeworkcore.tools.11.0.0.nupkg.sha512"
+    },
+    "Microsoft.IO.RecyclableMemoryStream/3.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-s/s20YTVY9r9TPfTrN5g8zPF1YhwxyqO6PxUkrYTGI2B+OGPe9AdajWZrLhFqXIvqIW23fnUE4+ztrUWNU1+9g==",
+      "path": "microsoft.io.recyclablememorystream/3.0.1",
+      "hashPath": "microsoft.io.recyclablememorystream.3.0.1.nupkg.sha512"
+    },
+    "MimeMapping/4.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5WK3+mjdCeCKg3znVr+sm/sikVnya7UOHWxt4vJeW+Tbp2GgdLiBLRFBJ91oDyL/NcDVd1sEelQ7ixIN68s33g==",
+      "path": "mimemapping/4.0.0",
+      "hashPath": "mimemapping.4.0.0.nupkg.sha512"
+    },
+    "Npgsql/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ozQ8GJcEAiW6XSKz2RUpdJDvM4l380BdHx/MRB7QJHL2cTH/0js7f/cisCaYMrZvVUj4/HIW80UjXxI+ikQQzQ==",
+      "path": "npgsql/11.0.0",
+      "hashPath": "npgsql.11.0.0.nupkg.sha512"
+    },
+    "Npgsql.EntityFrameworkCore.PostgreSQL/11.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-qis2Q6aRq8AeHhDBqrXialkhpvCS3PgRk3pZFqE4bDFpXa0wFD51pGK95g/9wbZAS2vEJECYR0Txzt+KpfXf4w==",
+      "path": "npgsql.entityframeworkcore.postgresql/11.0.0",
+      "hashPath": "npgsql.entityframeworkcore.postgresql.11.0.0.nupkg.sha512"
+    },
+    "Supabase/8.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-J+1jUaoUAEiGrdv5y1HDGZQPaG9HmJf49tFhezZkZAUSmbkEmfrwWsG5ymHKRn7ANyAls3dA21MSCnVpJj1UgQ==",
+      "path": "supabase/8.17.0",
+      "hashPath": "supabase.8.17.0.nupkg.sha512"
+    },
+    "Supabase.Core/8.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-P2g324CU+UqM+5qEoLRGJVpUrjX8e87Z5GdiDEmiZ8wiK4XJSaMLcM45Jh/tOjik3330IteY5lu+b8kWwuVAnw==",
+      "path": "supabase.core/8.17.0",
+      "hashPath": "supabase.core.8.17.0.nupkg.sha512"
+    },
+    "Supabase.Functions/8.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-9JDreov3uyooA5yaNYKQ/ZKeyl6kFwoGIMLVJMQcQ8n+3rP1Kguz+XYtpfxJ3QrC4jglXvGO/DA9A58KGqqdrQ==",
+      "path": "supabase.functions/8.17.0",
+      "hashPath": "supabase.functions.8.17.0.nupkg.sha512"
+    },
+    "Supabase.Gotrue/8.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5gMN2xjdMP4+3xjyZmkgI5uN66/MkzKcbn/FEhhvdHUp0BOTk3UouHUB9Hde6ujxmfUsBkhCktW9N/pt90QvLw==",
+      "path": "supabase.gotrue/8.17.0",
+      "hashPath": "supabase.gotrue.8.17.0.nupkg.sha512"
+    },
+    "Supabase.Postgrest/8.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ijODB/94g7Zgocofb1AeiAvLBg/dyFBFDWcAyGXPjPSGUt6OmRebgZRqWK2nxySfIJ04bwwAP31ebGxtBWZaIw==",
+      "path": "supabase.postgrest/8.17.0",
+      "hashPath": "supabase.postgrest.8.17.0.nupkg.sha512"
+    },
+    "Supabase.Realtime/8.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZvAeZmBBXGS8t5fNMRsbj3cccYqsioJkHtCbXEHnY6+FAB6q80e8CPSGl8L6UQ6vGB4RMoef+EhhI51BId22xA==",
+      "path": "supabase.realtime/8.17.0",
+      "hashPath": "supabase.realtime.8.17.0.nupkg.sha512"
+    },
+    "Supabase.Storage/8.17.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-rzx0gCdPkUcEIjJQ2DfMhkLr15MhjzSbFZdwDWhhBn9s/ZfPiMQMYP4qTUKBAGrU09CKst4+LImyNF5p/Sglaw==",
+      "path": "supabase.storage/8.17.0",
+      "hashPath": "supabase.storage.8.17.0.nupkg.sha512"
+    },
+    "System.Reactive/6.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-M5cCC1ZMkZr9jbSQGTHnVkb5TDN67qWCV7AP8TAHdGkvDlu0puT5NzemESNn9+HkYIDpWpocP68/i+/ame2/2w==",
+      "path": "system.reactive/6.1.0",
+      "hashPath": "system.reactive.6.1.0.nupkg.sha512"
+    },
+    "Websocket.Client/5.5.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-sOUd8f3jTgdidTLAJXtzFbnA6pJVtrjTaUTQupWBOk4PZupop2af59o61PKuE4wUUXga4hWkPTEekVJFktp3Vg==",
+      "path": "websocket.client/5.5.1",
+      "hashPath": "websocket.client.5.5.1.nupkg.sha512"
+    }
+  }
+}

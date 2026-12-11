@@ -33,6 +33,10 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 11.0
 build_property.EnableCodeStyleSeverity = 
 
+[C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Alquiler/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWxxdWlsZXJcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -51,6 +55,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Alquiler/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWxxdWlsZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Alquiler/Ticket.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWxxdWlsZXJcVGlja2V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Categoria/Create.cshtml]

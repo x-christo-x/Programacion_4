@@ -79,7 +79,6 @@ wwwroot\uploads\vestidos\8.webp
 wwwroot\uploads\vestidos\9.webp
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\css\estiloMejorado.css
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\css\site.css
-C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\css\tiendaVestidos.css
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\favicon.ico
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\js\site.js
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -141,3 +140,4 @@ C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\l
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\lib\jquery\LICENSE.txt
+C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\wwwroot\css\tiendaVestidos.css

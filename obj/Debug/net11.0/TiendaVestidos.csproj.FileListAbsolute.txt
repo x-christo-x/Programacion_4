@@ -114,7 +114,6 @@ C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\ref\TiendaVestidos.dll
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\compressed\w4xcg3kkjk-{0}-zpkgn8czbs-zpkgn8czbs.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\compressed\5g0hiyfxv7-{0}-6dx07ky2sm-6dx07ky2sm.gz
-C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\compressed\sc7pzfj5te-{0}-cwfedsobq7-cwfedsobq7.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Debug\net11.0\BirdMessenger.dll
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Debug\net11.0\Microsoft.Bcl.TimeProvider.dll
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Debug\net11.0\Microsoft.IO.RecyclableMemoryStream.dll
@@ -131,3 +130,5 @@ C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\bin\Debug
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\compressed\n8g8d1kpjk-{0}-i8xcnreq6g-i8xcnreq6g.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\compressed\qchm5gfqve-{0}-d83upzonbe-d83upzonbe.gz
 C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\staticwebassets.upToDateCheck.txt
+C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\TiendaVestidos.sourcelink.json
+C:\Christopher\Programacion4\Actividades\TiendaVestidos\TiendaVestidos\obj\Debug\net11.0\compressed\sc7pzfj5te-{0}-96caysrqfd-96caysrqfd.gz
