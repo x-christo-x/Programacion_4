@@ -89,6 +89,33 @@ builder.Services.AddDbContext<TiendaVestidosContext>(options =>
 
 var app = builder.Build();
 
+// Sincronizar secuencias SERIAL de PostgreSQL al iniciar (evita 23505 tras cargas iniciales con IDs explícitos).
+using (var scope = app.Services.CreateScope())
+{
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    try
+    {
+        var db = scope.ServiceProvider.GetRequiredService<TiendaVestidosContext>();
+        await db.Database.ExecuteSqlRawAsync(@"
+            SELECT setval(pg_get_serial_sequence('cliente', 'id_cliente'), COALESCE((SELECT MAX(id_cliente) FROM cliente), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('empleado', 'id_empleado'), COALESCE((SELECT MAX(id_empleado) FROM empleado), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('categoria', 'id_categoria'), COALESCE((SELECT MAX(id_categoria) FROM categoria), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('talla', 'id_talla'), COALESCE((SELECT MAX(id_talla) FROM talla), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('color', 'id_color'), COALESCE((SELECT MAX(id_color) FROM color), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('vestido', 'id_vestido'), COALESCE((SELECT MAX(id_vestido) FROM vestido), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('alquiler', 'id_alquiler'), COALESCE((SELECT MAX(id_alquiler) FROM alquiler), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('detalle_alquiler', 'id_detalle'), COALESCE((SELECT MAX(id_detalle) FROM detalle_alquiler), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('pago', 'id_pago'), COALESCE((SELECT MAX(id_pago) FROM pago), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('devolucion', 'id_devolucion'), COALESCE((SELECT MAX(id_devolucion) FROM devolucion), 0) + 1, false);
+            SELECT setval(pg_get_serial_sequence('mantenimiento', 'id_mantenimiento'), COALESCE((SELECT MAX(id_mantenimiento) FROM mantenimiento), 0) + 1, false);
+        ");
+    }
+    catch (Exception ex)
+    {
+        logger.LogWarning(ex, "No se pudieron sincronizar las secuencias SERIAL de PostgreSQL al iniciar.");
+    }
+}
+
 app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
