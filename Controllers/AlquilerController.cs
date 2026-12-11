@@ -310,18 +310,26 @@ namespace TiendaVestidos.Controllers
             {
                 try
                 {
-                    alquiler.Codigo = generarAutomatico
-                        ? $"TMP-{Guid.NewGuid():N}"[..20]
-                        : codigoManual!;
+                    // Generar código automático ANTES de guardar, verificando si ya existe en la tabla
+                    if (generarAutomatico)
+                    {
+                        var numero = alquiler.IdAlquiler;
+                        var candidato = CodigoTicketHelper.FormatearCodigoTicket(numero);
+                        while (await _context.Alquiler.AnyAsync(a =>
+                            a.Codigo.ToLower() == candidato.ToLower()))
+                        {
+                            numero++;
+                            candidato = CodigoTicketHelper.FormatearCodigoTicket(numero);
+                        }
+                        alquiler.Codigo = candidato;
+                    }
+                    else
+                    {
+                        alquiler.Codigo = codigoManual!;
+                    }
 
                     _context.Add(alquiler);
                     await _context.SaveChangesAsync();
-
-                    if (generarAutomatico)
-                    {
-                        alquiler.Codigo = CodigoTicketHelper.FormatearCodigoTicket(alquiler.IdAlquiler);
-                        await _context.SaveChangesAsync();
-                    }
 
                     TempData["Success"] = $"Alquiler {alquiler.Codigo} registrado. Ahora puedes agregar los vestidos y pagos.";
                     return RedirectToAction(nameof(Details), new { id = alquiler.IdAlquiler });
