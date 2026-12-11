@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -166,8 +167,22 @@ namespace TiendaVestidos.Controllers
 
             try
             {
-                _context.Cliente.Add(cliente);
-                await _context.SaveChangesAsync();
+                try
+                {
+                    _context.Cliente.Add(cliente);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateException ex) when (EsErrorClavePrimaria(ex))
+                {
+                    // Si la secuencia SERIAL de PostgreSQL quedó desfasada tras carga inicial, la sincronizamos y reintentamos.
+                    _context.Entry(cliente).State = EntityState.Detached;
+                    await _context.Database.ExecuteSqlRawAsync(
+                        "SELECT setval(pg_get_serial_sequence('cliente', 'id_cliente'), COALESCE((SELECT MAX(id_cliente) FROM cliente), 0) + 1, false);");
+
+                    cliente.IdCliente = 0;
+                    _context.Cliente.Add(cliente);
+                    await _context.SaveChangesAsync();
+                }
 
                 var nombreCompleto = $"{cliente.Nombres} {cliente.Apellidos}".Trim();
                 await SignInUserAsync(cliente.IdCliente.ToString(), nombreCompleto, "Cliente", rememberMe: true);
@@ -232,6 +247,21 @@ namespace TiendaVestidos.Controllers
             return isCliente
                 ? RedirectToAction("Index", "Vestido")
                 : RedirectToAction("Index", "Alquiler");
+        }
+
+        private static bool EsErrorClavePrimaria(Exception ex)
+        {
+            Exception? cur = ex;
+            while (cur != null)
+            {
+                if (cur is PostgresException pg && pg.SqlState == "23505" &&
+                    (pg.ConstraintName?.Contains("pkey", StringComparison.OrdinalIgnoreCase) == true))
+                {
+                    return true;
+                }
+                cur = cur.InnerException;
+            }
+            return false;
         }
 
         private static bool SecureEquals(string? actual, string expected)
