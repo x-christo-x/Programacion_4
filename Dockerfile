@@ -1,7 +1,6 @@
 # ETAPA 1: Construir la aplicación
-# Usa la imagen oficial de .NET 8 SDK para compilar el proyecto
-# .NET 8 es la versión LTS con mejor compatibilidad en Render
-FROM mcr.microsoft.com/dotnet/sdk:8 AS build
+# Usa .NET 6 - versión LTS ampliamente disponible en Docker Hub
+FROM mcr.microsoft.com/dotnet/sdk:6 AS build
 WORKDIR /app
 
 # Copiar todos los archivos del proyecto
@@ -14,8 +13,8 @@ RUN dotnet restore
 RUN dotnet publish -c Release -o out /p:PublishFocusOnly=true
 
 # ETAPA 2: Ejecutar la aplicación
-# Usa la imagen del runtime de .NET 8 (más ligera que el SDK)
-FROM mcr.microsoft.com/dotnet/aspnet:8
+# Usa .NET 6 runtime (más ligera)
+FROM mcr.microsoft.com/dotnet/aspnet:6
 WORKDIR /app
 
 # Copiar los archivos publicados de la etapa anterior
