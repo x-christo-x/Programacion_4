@@ -23,7 +23,17 @@
 
                 <div class="form-group">
                     <label asp-for="Password" class="form-label"></label>
-                    <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" placeholder="Ingrese la contraseña" />
+                    <div class="input-group">
+                        <input asp-for="Password" class="form-control" type="password" autocomplete="current-password" placeholder="Ingrese la contraseña" />
+                        <button type="button" class="btn btn-outline-secondary" id="togglePassword" style="width: 40px;">
+                            <svg id="eye-open" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="margin-top: 2px;">
+                                <path d="M1 12s4-8 12-8 12 8 12 8-4 8-12 8-12-8-12-8zm14.53-4.47l-1.42-1.42A6.477 6.477 0 0 1 17 12a6.477 6.477 0 0 1-1.97 5.06l-1.83 1.83a0.696 0.696 0 0 0 0 1.23l1.83 1.83a6.5 6.5 0 0 1-2.09-.02l-1.82-1.82a6.5 6.5 0 0 1-.02-2.09l1.82-1.82c.37.03.69-.12.97-.38l2.11-2.11a0.696 0.696 0 0 0-.12-.97zM12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/>
+                            </svg>
+                            <svg id="eye-closed" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="margin-top: 2px; display:none;">
+                                <path d="M1 12s4-8 12-8 12 8 12 8-4 8-12 8-12-8-12-8zm14.53-4.47l-1.42-1.42A6.477 6.477 0 0 1 17 12a6.477 6.477 0 0 1-1.97 5.06l-1.83 1.83a0.696 0.696 0 0 0 0 1.23l1.83 1.83a6.5 6.5 0 0 1-2.09-.02l-1.82-1.82a6.5 6.5 0 0 1-.02-2.09l1.82-1.82c.37.03.69-.12.97-.38l2.11-2.11a0.696 0.696 0 0 0-.12-.97zM12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/>
+                            </svg>
+                        </button>
+                    </div>
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
 
@@ -43,4 +53,21 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-}
+    <script>
+        // Toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const eyeOpen = document.getElementById('eye-open');
+        const eyeClosed = document.getElementById('eye-closed');
+        const passwordInput = togglePassword.previousElementSibling;
+
+        togglePassword.addEventListener('click', function() {
+            // Toggle type
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            
+            // Toggle icons
+            eyeOpen.style.display = isPassword ? 'none' : 'block';
+            eyeClosed.style.display = isPassword ? 'block' : 'none';
+        });
+    </script>
+</section>
