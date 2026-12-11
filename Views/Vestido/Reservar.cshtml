@@ -1,0 +1,105 @@
+@using TiendaVestidos.Controllers
+@model ReservarVestidoViewModel
+
+@{
+    ViewData["Title"] = "Reservar Vestido";
+    var vestido = ViewData["Vestido"] as TiendaVestidos.Models.Vestido;
+    var fotoRuta = ViewData["FotoRuta"] as string;
+}
+
+<div class="page-header">
+    <h2>Reservar Vestido</h2>
+    <div class="toolbar-actions">
+        <a asp-action="Details" asp-route-id="@Model.IdVestido" class="btn btn-secondary">Volver al vestido</a>
+    </div>
+</div>
+
+<div class="form-grid-2">
+    <div class="section-card" style="text-align:center;">
+        @if (!string.IsNullOrEmpty(fotoRuta))
+        {
+            <img src="@fotoRuta" alt="Foto de @(vestido?.Nombre)" style="max-width:100%; max-height:320px; border-radius:var(--radius-md); object-fit:cover; margin-bottom:14px;" />
+        }
+        <h3>@(vestido?.Nombre)</h3>
+        <p style="color:var(--secondary-color); margin-bottom:10px;">
+            @(vestido?.Codigo) · @(vestido?.Categoria?.Nombre ?? "—") · Talla @(vestido?.Talla?.Nombre ?? "—") · @(vestido?.Color?.Nombre ?? "—")
+        </p>
+        <div style="display:flex; justify-content:space-around; padding-top:10px; border-top:1px solid var(--border-color);">
+            <div>
+                <small style="color:var(--secondary-color);">Alquiler / día</small><br />
+                <strong>Bs @(vestido?.PrecioAlquiler.ToString("N2"))</strong>
+            </div>
+            <div>
+                <small style="color:var(--secondary-color);">Garantía</small><br />
+                <strong>Bs @(vestido?.Garantia.ToString("N2"))</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <h4>Datos de tu Reserva</h4>
+        <form asp-action="Reservar" asp-controller="Vestido" method="post">
+            <input type="hidden" asp-for="IdVestido" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-error" role="alert"></div>
+
+            <div class="form-group">
+                <label asp-for="FechaInicio" class="form-label"></label>
+                <input asp-for="FechaInicio" type="date" class="form-control" />
+                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FechaFin" class="form-label"></label>
+                <input asp-for="FechaFin" type="date" class="form-control" />
+                <span asp-validation-for="FechaFin" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Modalidad</label>
+                <div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">
+                    <label class="auth-checkbox" style="margin-bottom:0;">
+                        <input type="radio" asp-for="Modalidad" value="RECOGER" id="modRecoger" />
+                        <span><strong>Pasar a recoger en tienda</strong> (plazo máximo 1 día después de la reserva)</span>
+                    </label>
+                    <label class="auth-checkbox" style="margin-bottom:0;">
+                        <input type="radio" asp-for="Modalidad" value="ENTREGA" id="modEntrega" />
+                        <span><strong>Entrega a domicilio</strong> (coordinación directa por WhatsApp)</span>
+                    </label>
+                </div>
+                <span asp-validation-for="Modalidad" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" id="grupoDireccion" style="display:none;">
+                <label asp-for="DireccionEntrega" class="form-label"></label>
+                <input asp-for="DireccionEntrega" class="form-control" placeholder="Zona, calle y número de referencia" />
+                <span asp-validation-for="DireccionEntrega" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Notas" class="form-label"></label>
+                <textarea asp-for="Notas" class="form-control" rows="2" placeholder="Talla, hora aproximada o indicación especial..."></textarea>
+                <span asp-validation-for="Notas" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Confirmar Reserva</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const recoger = document.getElementById('modRecoger');
+            const entrega = document.getElementById('modEntrega');
+            const grupoDir = document.getElementById('grupoDireccion');
+            function toggleDir() {
+                if (!grupoDir || !entrega) return;
+                grupoDir.style.display = entrega.checked ? 'block' : 'none';
+            }
+            if (recoger) recoger.addEventListener('change', toggleDir);
+            if (entrega) entrega.addEventListener('change', toggleDir);
+            toggleDir();
+        })();
+    </script>
+}

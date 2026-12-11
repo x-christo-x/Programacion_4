@@ -7,9 +7,15 @@ namespace TiendaVestidos.Controllers
 {
     public class HomeController : Controller
     {
+        [AllowAnonymous]
         public IActionResult Index()
         {
-            return RedirectToAction("Index", "Alquiler");
+            if (User.Identity?.IsAuthenticated == true && (User.IsInRole("Admin") || User.IsInRole("Empleado")))
+            {
+                return RedirectToAction("Index", "Alquiler");
+            }
+
+            return RedirectToAction("Index", "Vestido");
         }
 
         [AllowAnonymous]

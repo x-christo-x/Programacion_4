@@ -4,13 +4,33 @@
     var fotoRuta = ViewData["FotoRuta"] as string;
     var historialAlquileres = ViewData["HistorialAlquileres"] as List<TiendaVestidos.Models.DetalleAlquiler> ?? new();
     var historialMantenimientos = ViewData["HistorialMantenimientos"] as List<TiendaVestidos.Models.Mantenimiento> ?? new();
+    var esAdmin = User.IsInRole("Admin");
+    var esStaff = User.IsInRole("Admin") || User.IsInRole("Empleado");
+    var esAutenticado = User.Identity?.IsAuthenticated == true;
 }
 
 <div class="page-header">
     <h2>@Model.Nombre <small style="color:var(--secondary-color);">(@Model.Codigo)</small></h2>
     <div class="toolbar-actions">
-        <a asp-action="Edit" asp-route-id="@Model.IdVestido" class="btn btn-primary">Editar</a>
-        <a asp-controller="Mantenimiento" asp-action="Create" asp-route-idVestido="@Model.IdVestido" class="btn btn-secondary">Enviar a Mantenimiento</a>
+        @if (Model.Estado == "OPERATIVO" && !esStaff)
+        {
+            if (esAutenticado)
+            {
+                <a asp-action="Reservar" asp-route-id="@Model.IdVestido" class="btn btn-primary">Reservar Vestido</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Reservar", "Vestido", new { id = Model.IdVestido })" class="btn btn-primary">Iniciar sesión para reservar</a>
+            }
+        }
+        @if (esAdmin)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.IdVestido" class="btn btn-primary">Editar</a>
+        }
+        @if (esStaff)
+        {
+            <a asp-controller="Mantenimiento" asp-action="Create" asp-route-idVestido="@Model.IdVestido" class="btn btn-secondary">Enviar a Mantenimiento</a>
+        }
         <a asp-action="Index" class="btn btn-secondary">Volver</a>
     </div>
 </div>
@@ -48,8 +68,11 @@
             <dt class="col-sm-4">Color</dt>
             <dd class="col-sm-8">@(Model.Color?.Nombre ?? "—")</dd>
 
-            <dt class="col-sm-4">Precio Compra</dt>
-            <dd class="col-sm-8">Bs @Model.PrecioCompra.ToString("N2")</dd>
+            @if (esStaff)
+            {
+                <dt class="col-sm-4">Precio Compra</dt>
+                <dd class="col-sm-8">Bs @Model.PrecioCompra.ToString("N2")</dd>
+            }
 
             <dt class="col-sm-4">Alquiler / Día</dt>
             <dd class="col-sm-8"><strong>Bs @Model.PrecioAlquiler.ToString("N2")</strong></dd>
@@ -66,6 +89,8 @@
     </div>
 </div>
 
+@if (esStaff)
+{
 <div class="section-card">
     <h4>Últimos Alquileres</h4>
     @if (!historialAlquileres.Any())
@@ -135,3 +160,4 @@
         </table>
     }
 </div>
+}

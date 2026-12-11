@@ -120,6 +120,47 @@
 </div>
 
 <div class="section-card">
+    <h4>Empleados con Más Alquileres en el Período</h4>
+    @if (!Model.TopEmpleados.Any())
+    {
+        <p style="color:var(--secondary-color); margin:0;">No hay alquileres registrados por empleados en este rango de fechas.</p>
+    }
+    else
+    {
+        var lider = Model.TopEmpleados.First();
+        <div class="alert alert-success" role="status" style="margin-bottom:14px;">
+            <strong>Líder del período:</strong> @lider.NombreCompleto con <strong>@lider.TotalAlquileres</strong> alquiler(es) y <strong>Bs @lider.IngresoGenerado.ToString("N2")</strong> en vestidos.
+        </div>
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Empleado</th>
+                    <th>Cargo</th>
+                    <th>Alquileres</th>
+                    <th>Vestidos</th>
+                    <th>Total Generado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.TopEmpleados.Count; i++)
+                {
+                    var emp = Model.TopEmpleados[i];
+                    <tr>
+                        <td><strong>@(i + 1)</strong></td>
+                        <td><strong>@emp.NombreCompleto</strong></td>
+                        <td>@(emp.Cargo ?? "—")</td>
+                        <td><strong>@emp.TotalAlquileres</strong></td>
+                        <td>@emp.TotalVestidos</td>
+                        <td><strong>Bs @emp.IngresoGenerado.ToString("N2")</strong></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div class="section-card">
     <h4>Vestidos Más Alquilados en el Período</h4>
     @if (!Model.TopVestidos.Any())
     {

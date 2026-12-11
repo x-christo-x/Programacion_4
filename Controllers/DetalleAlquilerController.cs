@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using TiendaVestidos.Models;
 
 namespace TiendaVestidos.Controllers
 {
+    [Authorize(Roles = "Admin,Empleado")]
     public class DetalleAlquilerController : Controller
     {
         private readonly TiendaVestidosContext _context;
@@ -227,6 +229,7 @@ namespace TiendaVestidos.Controllers
         }
 
         // GET: DetalleAlquiler/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -247,6 +250,7 @@ namespace TiendaVestidos.Controllers
         }
 
         // POST: DetalleAlquiler/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

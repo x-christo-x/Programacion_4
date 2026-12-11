@@ -2,13 +2,19 @@
 @{
     ViewData["Title"] = "Catálogo de Vestidos";
     var fotos = ViewData["Fotos"] as Dictionary<int, string?> ?? new Dictionary<int, string?>();
+    var esAdmin = User.IsInRole("Admin");
+    var esStaff = User.IsInRole("Admin") || User.IsInRole("Empleado");
+    var esAutenticado = User.Identity?.IsAuthenticated == true;
 }
 
 <div class="page-header">
     <h2>Catálogo de Vestidos</h2>
-    <div class="toolbar-actions">
-        <a asp-action="Create" class="btn btn-primary">+ Nuevo Vestido</a>
-    </div>
+    @if (esAdmin)
+    {
+        <div class="toolbar-actions">
+            <a asp-action="Create" class="btn btn-primary">+ Nuevo Vestido</a>
+        </div>
+    }
 </div>
 
 <form method="get" asp-action="Index" class="filter-bar">
@@ -50,7 +56,10 @@
 {
     <div class="empty-state">
         <h3 class="empty-state-title">No se encontraron vestidos con esos criterios.</h3>
-        <a asp-action="Create" class="empty-state-btn">Registrar vestido</a>
+        @if (esAdmin)
+        {
+            <a asp-action="Create" class="empty-state-btn">Registrar vestido</a>
+        }
     </div>
 }
 else
@@ -98,8 +107,22 @@ else
                     </div>
                     <div class="table-actions" style="margin-top:8px;">
                         <a class="btn-action btn-view" asp-action="Details" asp-route-id="@item.IdVestido">Ver</a>
-                        <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdVestido">Editar</a>
-                        <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdVestido">Eliminar</a>
+                        @if (item.Estado == "OPERATIVO" && (!esStaff))
+                        {
+                            if (esAutenticado)
+                            {
+                                <a class="btn-action btn-edit" asp-action="Reservar" asp-route-id="@item.IdVestido">Reservar</a>
+                            }
+                            else
+                            {
+                                <a class="btn-action btn-edit" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Reservar", "Vestido", new { id = item.IdVestido })">Reservar</a>
+                            }
+                        }
+                        @if (esAdmin)
+                        {
+                            <a class="btn-action btn-edit" asp-action="Edit" asp-route-id="@item.IdVestido">Editar</a>
+                            <a class="btn-action btn-delete" asp-action="Delete" asp-route-id="@item.IdVestido">Eliminar</a>
+                        }
                     </div>
                 </div>
             </article>

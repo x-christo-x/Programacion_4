@@ -117,7 +117,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "healthy" }))
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Alquiler}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.Run();

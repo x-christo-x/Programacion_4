@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Reserva Confirmada";
+    var alquiler = ViewData["Alquiler"] as TiendaVestidos.Models.Alquiler;
+    var detalle = ViewData["Detalle"] as TiendaVestidos.Models.DetalleAlquiler;
+    var modalidad = (ViewData["Modalidad"] as string) ?? "RECOGER";
+    var esRecoger = modalidad == "RECOGER";
+
+    var clienteNombre = alquiler?.Cliente != null
+        ? $"{alquiler.Cliente.Nombres} {alquiler.Cliente.Apellidos}".Trim()
+        : User.Identity?.Name ?? "Cliente";
+
+    var vestidoNombre = detalle?.Vestido != null
+        ? $"{detalle.Vestido.Nombre} ({detalle.Vestido.Codigo})"
+        : "Vestido";
+
+    var modalidadTexto = esRecoger ? "Pasar a recoger en tienda" : "Entrega a domicilio";
+    var mensajeWa = $"Hola Glaomur Atelier, acabo de reservar el vestido *{vestidoNombre}*.\n" +
+                    $"• Código de reserva: *{alquiler?.Codigo}*\n" +
+                    $"• Cliente: {clienteNombre}\n" +
+                    $"• Fechas: {detalle?.FechaInicio:dd/MM/yyyy} al {detalle?.FechaFin:dd/MM/yyyy}\n" +
+                    $"• Modalidad: {modalidadTexto}\n" +
+                    $"• Observaciones: {alquiler?.Observaciones}";
+
+    var urlWhatsapp = $"https://wa.me/59168774438?text={Uri.EscapeDataString(mensajeWa)}";
+}
+
+@if (esRecoger)
+{
+    <div class="push-toast" id="pushAvisoToast" role="status">
+        <div class="push-toast-title">Recordatorio de Recojo</div>
+        <div>Pase a recoger hasta 1 día máximo después de la reserva.</div>
+    </div>
+}
+
+<div class="auth-wrapper">
+    <div class="card auth-card animate-fade-in-up" style="max-width:560px;">
+        <div class="auth-header">
+            <h2>¡Reserva Confirmada!</h2>
+            <p class="auth-subtitle">Código de reserva: <strong>@alquiler?.Codigo</strong></p>
+        </div>
+        <div class="card-body">
+            @if (esRecoger)
+            {
+                <div class="alert alert-warning" role="alert" style="margin-bottom:18px;">
+                    <strong>Importante:</strong> Pase a recoger hasta 1 día máximo después de la reserva.
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-success" role="status" style="margin-bottom:18px;">
+                    Reserva registrada con modalidad de <strong>Entrega a domicilio</strong>. Coordina el envío por WhatsApp.
+                </div>
+            }
+
+            <dl class="row" style="margin-bottom:20px;">
+                <dt class="col-sm-4">Vestido</dt>
+                <dd class="col-sm-8"><strong>@vestidoNombre</strong></dd>
+
+                <dt class="col-sm-4">Desde</dt>
+                <dd class="col-sm-8">@detalle?.FechaInicio.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-4">Hasta</dt>
+                <dd class="col-sm-8">@detalle?.FechaFin.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-4">Modalidad</dt>
+                <dd class="col-sm-8">@modalidadTexto</dd>
+
+                <dt class="col-sm-4">Total estimado</dt>
+                <dd class="col-sm-8"><strong>Bs @(detalle?.Subtotal.ToString("N2") ?? detalle?.PrecioAlquiler.ToString("N2"))</strong> (Garantía: Bs @(detalle?.Garantia.ToString("N2")))</dd>
+            </dl>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="@urlWhatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-block">
+                    Continuar por WhatsApp (+591 68774438)
+                </a>
+                <a asp-action="Index" asp-controller="Vestido" class="btn btn-secondary btn-block">
+                    Volver al catálogo de vestidos
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

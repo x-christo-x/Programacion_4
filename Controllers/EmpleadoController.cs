@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TiendaVestidos.Helpers;
 using TiendaVestidos.Models;
@@ -5,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace TiendaVestidos.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class EmpleadoController : Controller
     {
         private readonly TiendaVestidosContext _context;

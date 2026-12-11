@@ -41,6 +41,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Alquiler/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWxxdWlsZXJcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -287,6 +291,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Vestido/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVzdGlkb1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Vestido/ReservaConfirmada.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVzdGlkb1xSZXNlcnZhQ29uZmlybWFkYS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/Vestido/Reservar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVzdGlkb1xSZXNlcnZhci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Christopher/Programacion4/Actividades/TiendaVestidos/TiendaVestidos/Views/_ViewImports.cshtml]
