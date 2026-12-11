@@ -48,7 +48,8 @@ namespace TiendaVestidos.Controllers
                 return View(model);
             }
 
-            var expectedPassword = _configuration["Auth:StaticPassword"];
+            var expectedPassword = _configuration["StaticPassword"]
+                ?? _configuration["Auth:StaticPassword"];
             if (string.IsNullOrWhiteSpace(expectedPassword))
             {
                 expectedPassword = FallbackStaticPassword;
