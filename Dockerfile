@@ -1,27 +1,25 @@
-# ETAPA 1: Construir la aplicación
-# Usa .NET 6 - versión LTS ampliamente disponible en Docker Hub
-FROM mcr.microsoft.com/dotnet/sdk:6 AS build
+# Stage 1: Build & Publish
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+WORKDIR /src
+
+# Copy csproj and restore dependencies first for better layer caching
+COPY ["TiendaVestidos/TiendaVestidos.csproj", "TiendaVestidos/"]
+RUN dotnet restore "TiendaVestidos/TiendaVestidos.csproj"
+
+# Copy the rest of the project and publish
+COPY ["TiendaVestidos/", "TiendaVestidos/"]
+WORKDIR "/src/TiendaVestidos"
+RUN dotnet publish "TiendaVestidos.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+# Stage 2: Runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 
-# Copiar todos los archivos del proyecto
-COPY . .
+COPY --from=build /app/publish .
 
-# Restaurar paquetes NuGet
-RUN dotnet restore
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENV ASPNETCORE_HTTP_PORTS=8080
 
-# Publicar la aplicación en modo Release y carpeta 'out'
-RUN dotnet publish -c Release -o out /p:PublishFocusOnly=true
+EXPOSE 8080
 
-# ETAPA 2: Ejecutar la aplicación
-# Usa .NET 6 runtime (más ligera)
-FROM mcr.microsoft.com/dotnet/aspnet:6
-WORKDIR /app
-
-# Copiar los archivos publicados de la etapa anterior
-COPY --from=build /app/out .
-
-# Configurar el puerto que Render asignará mediante variable de entorno PORT
-ENV ASPNETCORE_URLS=http://:${PORT:-8080}
-
-# Ejecutar la aplicación
 ENTRYPOINT ["dotnet", "TiendaVestidos.dll"]
