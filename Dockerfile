@@ -1,24 +1,17 @@
-# Stage 1: Build & Publish
-FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
-WORKDIR /src
-
-# Copy csproj and restore dependencies first for better layer caching
-COPY ["TiendaVestidos.csproj", "./"]
-RUN dotnet restore "TiendaVestidos.csproj"
-
-# Copy the rest of the project and publish
-COPY . .
-RUN dotnet publish "TiendaVestidos.csproj" -c Release -o /app/publish /p:UseAppHost=false
-
-# Stage 2: Runtime
-FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
+FROM mcr.microsoft.com/dotnet/sdk:6 AS build
 WORKDIR /app
 
-COPY --from=build /app/publish .
+COPY . .
 
-ENV ASPNETCORE_ENVIRONMENT=Production
-ENV ASPNETCORE_HTTP_PORTS=8080
+RUN dotnet restore
 
-EXPOSE 8080
+RUN dotnet publish -c Release -o out /p:PublishFocusOnly=true
+
+FROM mcr.microsoft.com/dotnet/aspnet:6
+WORKDIR /app
+
+COPY --from=build /app/out .
+
+ENV ASPNETCORE_URLS=http://:${PORT:-8080}
 
 ENTRYPOINT ["dotnet", "TiendaVestidos.dll"]
