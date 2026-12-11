@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="auth-wrapper">
+    <div class="card auth-card animate-fade-in-up">
+        <div class="auth-header">
+            <h2>Acceso Denegado</h2>
+            <p class="auth-subtitle">Permisos insuficientes</p>
+        </div>
+        <div class="card-body" style="text-align:center;">
+            <p>No tienes permisos para acceder a este recurso.</p>
+            <a asp-controller="Alquiler" asp-action="Index" class="btn btn-primary">Volver al inicio</a>
+        </div>
+    </div>
+</div>
