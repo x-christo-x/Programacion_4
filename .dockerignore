@@ -1,0 +1,18 @@
+# Archivos binarios y de objetos (ya están en la imagen después de publicar)
+bin/
+obj/
+
+# Archivos de solución y proyecto (no necesarios en la imagen final)
+*.sln
+*.proj
+
+# Archivos de caché y logs temporales
+*.lock
+*.tmp
+
+# Archivos de git (si usas control de versiones en el contenedor)
+.git/
+.github/
+
+# Configuración específica del desarrollo (no necesaria en producción)
+Properties/launchSettings.json
