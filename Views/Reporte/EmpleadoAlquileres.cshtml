@@ -1,0 +1,29 @@
+@model IEnumerable<TiendaVestidos.Controllers.Reporte.EmpleadoAlquilerViewModel>
+
+<h2>Reporte: Empleados con Más Alquileres</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Empleado</th>
+                <th>Total Alquileres</th>
+                <th>Total Vestidos</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.EmpleadoNombre</td>
+                    <td>@item.TotalAlquileres</td>
+                    <td>@item.TotalVestidos</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<br />
+
+<p><a asp-action="Index" asp-controller="Alquiler" class="btn btn-secondary">Volver al Inicio</a></p>
